@@ -1,0 +1,53 @@
+"""The high-level orchestrator of a quiz run."""
+
+from __future__ import annotations
+
+from .answer_sources import AnswerSource
+from .models import Answer, QuizResult
+from .presentation import QuizView, ResultPresenter
+from .question_banks import QuestionBank
+from .scoring import ScoringStrategy
+
+
+class QuizSession:
+    """Runs one quiz from the first question to the rendered result.
+
+    Every collaborator is received as an abstraction, so this class contains
+    no input(), no print() and no branching on any collaborator's concrete
+    type: its only job is the order in which the steps happen.
+    """
+
+    def __init__(
+        self,
+        bank: QuestionBank,
+        scoring: ScoringStrategy,
+        answer_source: AnswerSource,
+        view: QuizView,
+        presenter: ResultPresenter,
+    ) -> None:
+        self._bank = bank
+        self._scoring = scoring
+        self._answer_source = answer_source
+        self._view = view
+        self._presenter = presenter
+
+    def run(self) -> QuizResult:
+        questions = self._bank.get_questions()
+        total = len(questions)
+        answers: list[Answer] = []
+
+        for number, question in enumerate(questions, start=1):
+            self._view.show_question(question, number, total)
+            selected_index = self._answer_source.read_answer(question)
+            answer = Answer(
+                question=question,
+                selected_index=selected_index,
+                points_awarded=self._scoring.score(question, selected_index),
+                max_points=self._scoring.max_points(question),
+            )
+            answers.append(answer)
+            self._view.show_feedback(answer)
+
+        result = QuizResult(tuple(answers))
+        self._presenter.present(result)
+        return result

@@ -1,0 +1,188 @@
+
+##########################################################
+# Scenario 1 - SimpleScoring + ConsolePresenter
+##########################################################
+
+Q1/8 [easy] Which SOLID principle states that a class should have only one reason to change?
+    a) Open/Closed Principle
+    b) Single Responsibility Principle
+    c) Dependency Inversion Principle
+    d) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q2/8 [easy] A module should be open for extension but closed for modification. Which principle is this?
+    a) Liskov Substitution Principle
+    b) Interface Segregation Principle
+    c) Open/Closed Principle
+    d) Single Responsibility Principle
+  -> correct (+1.0)
+
+Q3/8 [easy] High-level modules should not depend on low-level modules. Both should depend on what?
+    a) Abstractions
+    b) Concrete classes
+    c) The main function
+    d) Global configuration
+  -> wrong (+0.0); correct answer was a) Abstractions
+
+Q4/8 [medium] Clients should not be forced to depend on methods they do not use. Which principle is that?
+    a) Dependency Inversion Principle
+    b) Interface Segregation Principle
+    c) Open/Closed Principle
+    d) Liskov Substitution Principle
+  -> correct (+1.0)
+
+Q5/8 [hard] Which principle is violated when a subclass strengthens a precondition of an inherited method?
+    a) Single Responsibility Principle
+    b) Interface Segregation Principle
+    c) Liskov Substitution Principle
+    d) Open/Closed Principle
+  -> wrong (+0.0); correct answer was c) Liskov Substitution Principle
+
+Q6/8 [medium] In this project, injecting a ScoringStrategy into QuizSession through its constructor mainly demonstrates:
+    a) Dependency Inversion Principle
+    b) Liskov Substitution Principle
+    c) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q7/8 [medium] Adding a new ResultPresenter without editing QuizSession is an example of:
+    a) Single Responsibility Principle
+    b) Open/Closed Principle
+    c) Liskov Substitution Principle
+    d) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q8/8 [hard] Splitting one wide interface into QuizView and ResultPresenter is motivated by:
+    a) Open/Closed Principle
+    b) Dependency Inversion Principle
+    c) Interface Segregation Principle
+    d) Single Responsibility Principle
+  -> correct (+1.0)
+
+==========================================================
+RESULT
+----------------------------------------------------------
+#   Difficulty  Outcome     Points
+----------------------------------------------------------
+1   easy        correct   +1.0/1.0
+2   easy        correct   +1.0/1.0
+3   easy        wrong     +0.0/1.0
+4   medium      correct   +1.0/1.0
+5   hard        wrong     +0.0/1.0
+6   medium      correct   +1.0/1.0
+7   medium      correct   +1.0/1.0
+8   hard        correct   +1.0/1.0
+----------------------------------------------------------
+Correct answers: 6/8    Points: 6.0/8.0    Score: 75.0%
+Verdict: PASS
+==========================================================
+
+##########################################################
+# Scenario 2 - NegativeMarkingScoring + ConsolePresenter
+##########################################################
+
+Q1/8 [easy] Which SOLID principle states that a class should have only one reason to change?
+    a) Open/Closed Principle
+    b) Single Responsibility Principle
+    c) Dependency Inversion Principle
+    d) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q2/8 [easy] A module should be open for extension but closed for modification. Which principle is this?
+    a) Liskov Substitution Principle
+    b) Interface Segregation Principle
+    c) Open/Closed Principle
+    d) Single Responsibility Principle
+  -> correct (+1.0)
+
+Q3/8 [easy] High-level modules should not depend on low-level modules. Both should depend on what?
+    a) Abstractions
+    b) Concrete classes
+    c) The main function
+    d) Global configuration
+  -> wrong (-0.5); correct answer was a) Abstractions
+
+Q4/8 [medium] Clients should not be forced to depend on methods they do not use. Which principle is that?
+    a) Dependency Inversion Principle
+    b) Interface Segregation Principle
+    c) Open/Closed Principle
+    d) Liskov Substitution Principle
+  -> correct (+1.0)
+
+Q5/8 [hard] Which principle is violated when a subclass strengthens a precondition of an inherited method?
+    a) Single Responsibility Principle
+    b) Interface Segregation Principle
+    c) Liskov Substitution Principle
+    d) Open/Closed Principle
+  -> wrong (-0.5); correct answer was c) Liskov Substitution Principle
+
+Q6/8 [medium] In this project, injecting a ScoringStrategy into QuizSession through its constructor mainly demonstrates:
+    a) Dependency Inversion Principle
+    b) Liskov Substitution Principle
+    c) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q7/8 [medium] Adding a new ResultPresenter without editing QuizSession is an example of:
+    a) Single Responsibility Principle
+    b) Open/Closed Principle
+    c) Liskov Substitution Principle
+    d) Interface Segregation Principle
+  -> correct (+1.0)
+
+Q8/8 [hard] Splitting one wide interface into QuizView and ResultPresenter is motivated by:
+    a) Open/Closed Principle
+    b) Dependency Inversion Principle
+    c) Interface Segregation Principle
+    d) Single Responsibility Principle
+  -> correct (+1.0)
+
+==========================================================
+RESULT
+----------------------------------------------------------
+#   Difficulty  Outcome     Points
+----------------------------------------------------------
+1   easy        correct   +1.0/1.0
+2   easy        correct   +1.0/1.0
+3   easy        wrong     -0.5/1.0
+4   medium      correct   +1.0/1.0
+5   hard        wrong     -0.5/1.0
+6   medium      correct   +1.0/1.0
+7   medium      correct   +1.0/1.0
+8   hard        correct   +1.0/1.0
+----------------------------------------------------------
+Correct answers: 6/8    Points: 5.0/8.0    Score: 62.5%
+Verdict: PASS
+==========================================================
+
+##########################################################
+# Scenario 3 - ShuffledQuestionBank + WeightedByDifficultyScoring
+##########################################################
+
+Q1/4 [medium] Adding a new ResultPresenter without editing QuizSession is an example of:
+    a) Single Responsibility Principle
+    b) Open/Closed Principle
+    c) Liskov Substitution Principle
+    d) Interface Segregation Principle
+  -> correct (+2.0)
+
+Q2/4 [hard] Splitting one wide interface into QuizView and ResultPresenter is motivated by:
+    a) Open/Closed Principle
+    b) Dependency Inversion Principle
+    c) Interface Segregation Principle
+    d) Single Responsibility Principle
+  -> correct (+3.0)
+
+Q3/4 [easy] High-level modules should not depend on low-level modules. Both should depend on what?
+    a) Abstractions
+    b) Concrete classes
+    c) The main function
+    d) Global configuration
+  -> correct (+1.0)
+
+Q4/4 [hard] Which principle is violated when a subclass strengthens a precondition of an inherited method?
+    a) Single Responsibility Principle
+    b) Interface Segregation Principle
+    c) Liskov Substitution Principle
+    d) Open/Closed Principle
+  -> wrong (+0.0); correct answer was c) Liskov Substitution Principle
+
+[PASS] 3/4 correct, 6.0/9.0 points (66.7%)
