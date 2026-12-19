@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          client [label="Client", shape=box]; target [label="{Target|+ request()}", fillcolor="#EDF5FA"];
+          adapter [label="{Adapter|- adaptee|+ request()}", fillcolor="#FFF4E5"];
+          adaptee [label="{Adaptee|+ specific_request()}"];
+          client -> target; adapter -> target [arrowhead=empty, label="implements"];
+          adapter -> adaptee [label="translates"];
+        }

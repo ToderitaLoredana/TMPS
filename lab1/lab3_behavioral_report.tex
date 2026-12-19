@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=1.65cm,bottom=1.65cm,left=1.85cm,right=1.85cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setmonofont{Menlo}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\hypersetup{hidelinks}
+\definecolor{navy}{HTML}{111827}
+\definecolor{accent}{HTML}{006A9E}
+\definecolor{panel}{HTML}{EDF5FA}
+\definecolor{cell}{HTML}{F2F6FA}
+\definecolor{line}{HTML}{A8BDD1}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codetext}{HTML}{374151}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{14pt}
+\setstretch{1.07}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Laboratory Work No. 3 - Behavioral Design Patterns}
+\rfoot{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{9pt}{5pt}{\color{navy}\bfseries\fontsize{18}{21}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{7pt}{3pt}{\color{accent}\bfseries\fontsize{13}{15}\selectfont}}
+\makeatother
+\captionsetup{font=small,labelfont=bf,textfont={color=codetext},skip=4pt}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{7.2}{8.8}\selectfont\color{codetext},backgroundcolor=\color{codebg},frame=single,framerule=0.5pt,rulecolor=\color{line},breaklines=true,columns=fullflexible,showstringspaces=false,xleftmargin=0.22em,xrightmargin=0.22em,aboveskip=5pt,belowskip=4pt,captionpos=b}
+\newcommand{\evidencebox}[1]{\noindent\colorbox{panel}{\parbox{0.955\linewidth}{\color{navy}#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.15cm}
+{\bfseries\fontsize{13}{15}\selectfont MINISTRY OF EDUCATION AND RESEARCH OF THE\par REPUBLIC OF MOLDOVA\par}
+\vspace{0.8cm}
+{\bfseries\fontsize{19}{22}\selectfont Technical University of Moldova\par}
+\vspace{0.2cm}
+{\fontsize{12}{15}\selectfont Faculty of Computers, Informatics and Microelectronics\par}
+{\fontsize{12}{15}\selectfont Department of Software and Automation Engineering\par}
+\vspace{0.6cm}
+\includegraphics[width=5cm]{docs/assets/utm-logo.png}\par
+\vspace{0.3cm}
+{\bfseries\fontsize{15}{18}\selectfont Tacu Loredana\par}
+{\fontsize{13}{16}\selectfont FAF-242\par}
+\vspace{1.15cm}
+{\bfseries\fontsize{25}{29}\selectfont REPORT\par}
+\vspace{0.5cm}
+{\bfseries\fontsize{17}{20}\selectfont Laboratory Work No. 3\par}
+\vspace{0.3cm}
+{\fontsize{15}{18}\selectfont Behavioral Design Patterns\par}
+\vfill
+\begin{flushright}
+\begin{minipage}{6.2cm}
+\centering
+\textbf{Checked by:}\\[4pt]
+Istrati Daniel\\
+Universitary Assistant\\
+Department of Software and Automation\\
+Engineering
+\end{minipage}
+\end{flushright}
+\vfill
+{\fontsize{12}{15}\selectfont UTM Chisinau - 2026\par}
+\end{titlepage}
+
+\section{Purpose of the Laboratory Work}
+The purpose of this laboratory work is to extend the existing Quiz Trainer with
+three cooperating behavioral design patterns: State, Strategy, and Observer.
+The implementation separates lifecycle-dependent behavior, interchangeable
+scoring algorithms, and event reactions while preserving the creational and
+structural work from the previous laboratories.
+
+The practical objectives are:
+\begin{enumerate}
+\item implement three behavioral patterns with their complete class roles;
+\item connect the patterns in one real quiz execution path;
+\item keep clients dependent on abstractions and the design open to extension;
+\item verify at least two key behaviors for each pattern with automated tests;
+\item provide a reproducible console demonstration and measurable evidence.
+\end{enumerate}
+
+\section{Problem Conditions}
+The solution is implemented in Python in the same Quiz Trainer project. It must
+remain a runnable console application, use class-based object-oriented
+structures, and demonstrate the patterns through application behavior rather
+than disconnected examples. Each selected pattern requires a real project UML
+diagram, a concise source excerpt, tests, and an explanation of its fit.
+
+\evidencebox{\textbf{Integrated execution path.} QuizSession creates a
+QuizAttempt; the current State validates each operation; RunningState delegates
+the scoring algorithm to ScoringStrategy; and QuizAttempt notifies every
+registered QuizObserver after scoring and completion.}
+
+\section{Domain and Existing Project}
+Quiz Trainer selects multiple-choice questions, reads participant answers,
+computes points, shows immediate feedback, and presents the final result. The
+earlier project already contains domain models, question banks, input sources,
+presenters, Factory Method, Builder, Prototype, Decorator, Proxy, and Facade.
+Laboratory Work No. 3 keeps those components and introduces
+\texttt{QuizAttempt} as the behavioral context.
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\fcolorbox{line}{cell}{\parbox{0.91\linewidth}{\centering\bfseries
+QuizSession $\rightarrow$ QuizAttempt $\rightarrow$ RunningState\\[3pt]
+$\rightarrow$ ScoringStrategy $\rightarrow$ AnswerEvaluated event
+$\rightarrow$ QuizObserver}}
+\captionof{figure}{One execution path passes through all three behavioral patterns.}
+\end{center}
+
+\section{Theoretical Background}
+\subsection{State}
+State allows an object to alter its behavior when its internal state changes.
+The context delegates operations to a state object instead of spreading phase
+checks across many methods. The formal roles are Context, State, and Concrete
+States. They map to \texttt{QuizAttempt}, \texttt{QuizState}, and
+\texttt{ReadyState}, \texttt{RunningState}, and \texttt{CompletedState}.
+
+\subsection{Strategy}
+Strategy defines a family of algorithms behind one interface and makes them
+interchangeable at runtime. \texttt{ScoringStrategy} is the strategy contract;
+simple, negative-marking, and difficulty-weighted scoring are concrete
+strategies. \texttt{QuizAttempt} is the context and never branches on the
+concrete algorithm.
+
+\subsection{Observer}
+Observer creates a one-to-many dependency so that subject changes can notify
+independent subscribers. \texttt{QuizAttempt} is the Subject,
+\texttt{QuizObserver} is the Observer interface, and the event-log and
+statistics classes are Concrete Observers. Immutable event objects carry the
+information without coupling the Subject to observer-specific behavior.
+
+\begin{center}
+\arrayrulecolor{line}
+\begin{tabularx}{\linewidth}{|L{2.4cm}|L{4.1cm}|Y|}
+\hline
+\rowcolor{cell}\textbf{Pattern} & \textbf{Variation isolated} & \textbf{Project benefit} \\
+\hline State & Valid actions in each lifecycle phase & Reject invalid transitions without conditional chains \\
+\hline Strategy & Formula for earned and maximum points & Replace scoring without changing the attempt \\
+\hline Observer & Reactions to answer and completion events & Add analytics or logging without changing quiz flow \\
+\hline
+\end{tabularx}
+\captionof{table}{Why the selected behavioral patterns fit Quiz Trainer.}
+\end{center}
+
+\clearpage
+\section{State Pattern Implementation}
+\begin{center}
+\includegraphics[width=0.94\linewidth,height=0.32\textheight,keepaspectratio]{tmp/pdfs/lab3-build/state.pdf}
+\captionof{figure}{State roles and transitions implemented in QuizAttempt.}
+\end{center}
+
+The ready state accepts only \texttt{start}; the running state scores and stores
+answers; and the completed state rejects further lifecycle changes. The
+context exposes one stable API while its current State decides the behavior.
+
+\lstinputlisting[firstline=69,lastline=96,caption={RunningState performs valid active-phase behavior.}]{quiz_trainer/attempt.py}
+
+\textbf{State tests.}
+\nolinkurl{test_state_transitions_ready_running_completed} proves the complete
+transition sequence and the returned result.
+\nolinkurl{test_ready_and_completed_states_reject_answer_submission}
+proves that the same request has phase-dependent behavior and cannot mutate an
+attempt before start or after completion.
+
+\clearpage
+\section{Strategy Pattern Implementation}
+\begin{center}
+\includegraphics[width=0.94\linewidth,height=0.31\textheight,keepaspectratio]{tmp/pdfs/lab3-build/strategy.pdf}
+\captionof{figure}{The scoring context and three interchangeable strategies.}
+\end{center}
+
+Every strategy owns both the points earned and the available maximum, so result
+percentages cannot use a maximum from a different algorithm. Constructor
+injection means the quiz flow sees only \texttt{ScoringStrategy}.
+
+\lstinputlisting[firstline=15,lastline=38,caption={Strategy interface and a concrete scoring algorithm.}]{quiz_trainer/scoring.py}
+
+\textbf{Strategy tests.}
+\nolinkurl{test_simple_strategy_awards_one_point_only_for_a_correct_answer}
+checks the literal correct, wrong, and maximum values. 
+\nolinkurl{test_negative_marking_strategy_can_replace_simple_scoring}
+uses the same question but proves that a replacement strategy applies a
+configured -0.25 penalty while preserving the common interface.
+
+\clearpage
+\section{Observer Pattern Implementation}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{tmp/pdfs/lab3-build/observer.pdf}
+\captionof{figure}{Observer subject, event abstraction, and concrete subscribers.}
+\end{center}
+
+The Subject stores Observer abstractions and iterates over a snapshot during
+notification. New observers can be added without modifying State, Strategy, or
+Session classes. Detaching an observer immediately stops later notifications.
+
+\lstinputlisting[firstline=31,lastline=57,caption={Observer interface and the event-log concrete observer.}]{quiz_trainer/observers.py}
+
+\textbf{Observer tests.}
+\nolinkurl{test_attached_observers_receive_answer_and_completion_events_in_order}
+proves two concrete observers receive answer and completion events with literal
+results. \nolinkurl{test_detached_observer_stops_receiving_events} proves the
+subscription lifecycle, not merely construction.
+
+\clearpage
+\section{Pattern Interaction and Experimental Results}
+The deterministic command \texttt{python3 main.py behavioral-demo} builds four
+questions, uses \texttt{WeightedByDifficultyScoring}, attaches two observers,
+and runs through the complete State lifecycle. The observed result was:
+
+\begin{lstlisting}[language={},caption={Deterministic behavioral-pattern demonstration.}]
+Execution path: QuizSession -> State -> Strategy -> Observer
+Correct answers: 3/4    Points: 4.0/6.0    Score: 66.7%
+Verdict: PASS
+Observer event log:
+  - answer 1/4: correct
+  - answer 2/4: correct
+  - answer 3/4: wrong
+  - answer 4/4: correct
+  - quiz completed: 3/4
+Observer statistics: 3/4 correct; 1 completion
+\end{lstlisting}
+
+\begin{center}
+\arrayrulecolor{line}
+\begin{tabularx}{\linewidth}{|L{4.2cm}|Y|}
+\hline
+\rowcolor{cell}\textbf{Metric} & \textbf{Observed value} \\
+\hline Lifecycle & ready $\rightarrow$ running $\rightarrow$ completed \\
+\hline Strategy & WeightedByDifficultyScoring \\
+\hline Answers and score & 4 answers; 4.0/6.0 points; 66.7 percent \\
+\hline Observer delivery & 4 answer events and 1 completion event \\
+\hline Final verdict & PASS \\
+\hline
+\end{tabularx}
+\captionof{table}{Measured evidence from the integrated execution path.}
+\end{center}
+
+\section{Testing and Validation}
+The project uses the standard-library \texttt{unittest} runner. The behavioral
+folder contains eight tests: two per selected pattern and two integration/CLI
+tests. The complete regression command also includes all inherited laboratories.
+
+\begin{center}
+\arrayrulecolor{line}
+\begin{tabularx}{\linewidth}{|L{3.0cm}|L{1.5cm}|Y|}
+\hline
+\rowcolor{cell}\textbf{Area} & \textbf{Tests} & \textbf{Behavior verified} \\
+\hline State & 2 & transitions and phase-specific rejection \\
+\hline Strategy & 2 & algorithm replacement and literal scores \\
+\hline Observer & 2 & ordered delivery, statistics, and detach \\
+\hline Integration/CLI & 2 & one runtime path and runnable demo \\
+\hline Previous labs & 18 & no regression in creational/structural work \\
+\hline
+\textbf{Total} & \textbf{26} & \textbf{All tests passed} \\
+\hline
+\end{tabularx}
+\captionof{table}{Automated validation coverage.}
+\end{center}
+
+\begin{lstlisting}[language={},caption={Final test command summary.}]
+python3 -m unittest discover -v
+Ran 26 tests in 0.077s
+OK
+\end{lstlisting}
+
+\section{Open Closed Design and Defense Change}
+The design remains open for extension in three directions. A new lifecycle
+phase is another \texttt{QuizState}; a new marking rule is another
+\texttt{ScoringStrategy}; and a new reaction is another \texttt{QuizObserver}.
+Existing Session and client code do not require type checks for those variants.
+
+For a likely defense request such as ``show a warning after three consecutive
+wrong answers,'' a new \texttt{WrongAnswerStreakObserver} can count
+\texttt{AnswerEvaluated} events and emit the warning. No state, scoring, or
+session class changes. If the warning must temporarily pause the quiz, a new
+\texttt{PausedState} can be added and reached through an explicit transition.
+
+\section{Knowledge of the Remaining Behavioral Patterns}
+\begin{center}
+\arrayrulecolor{line}
+\begin{longtable}{|L{3.1cm}|L{11.5cm}|}
+\hline
+\rowcolor{cell}\textbf{Pattern} & \textbf{Intent and possible Quiz Trainer use} \\
+\hline Chain of Responsibility & Pass a request through handlers; useful for answer validation rules. \\
+\hline Command & Encapsulate a request; useful for submit-answer actions with undo/history. \\
+\hline Interpreter & Evaluate a small grammar; useful for author-defined quiz filtering expressions. \\
+\hline Iterator & Traverse a collection without exposing representation; useful for paged question banks. \\
+\hline Mediator & Centralize colleague communication; useful for coordinating UI widgets in a GUI version. \\
+\hline Memento & Capture state without exposing internals; useful for saving and restoring an attempt. \\
+\hline Template Method & Fix an algorithm skeleton with overridable steps; useful for exam versus practice flows. \\
+\hline Visitor & Add operations over a stable object structure; useful for question export and auditing. \\
+\hline
+\end{longtable}
+\captionof{table}{The remaining behavioral patterns required for theoretical knowledge.}
+\end{center}
+
+\section{Conclusions}
+The main challenge was making the three patterns cooperate without turning
+\texttt{QuizSession} into a god class. Moving phase rules into State objects
+made invalid operations explicit. Keeping scoring as a Strategy preserved
+algorithm interchangeability. Publishing immutable events through Observer
+made logging and statistics independent from the quiz engine.
+
+If the system became persistent, I would separate event publication behind an
+event-bus abstraction and store state transitions so interrupted attempts could
+resume. For the present console scope, the in-process Observer list and explicit
+State objects are simpler and fully testable. The 26-test suite and deterministic
+demo confirm that the behavioral extension works without regressions.
+
+\clearpage
+\section*{Appendix A - Reproduction Commands}
+Run from the \texttt{lab1} directory:
+\begin{lstlisting}[language={},caption={Commands used to reproduce the implementation evidence.}]
+python3 -m unittest discover -v
+python3 main.py behavioral-demo
+dot -Tpdf docs/uml/lab3_state.dot -o tmp/pdfs/lab3-build/state.pdf
+xelatex -interaction=nonstopmode -halt-on-error \
+  -output-directory=tmp/pdfs/lab3-build lab3_behavioral_report.tex
+\end{lstlisting}
+
+\section*{References}
+[1] TMPS course assignment, \textit{Behavioral Design Patterns}, Laboratory Work No. 3.\par
+[2] E. Gamma, R. Helm, R. Johnson, and J. Vlissides, \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Addison-Wesley, 1994.\par
+[3] R. C. Martin, \textit{Agile Software Development: Principles, Patterns, and Practices}, Prentice Hall, 2002.
+
+\end{document}

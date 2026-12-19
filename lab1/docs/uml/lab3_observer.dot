@@ -1,0 +1,15 @@
+digraph Observer {
+  graph [rankdir=LR, bgcolor="transparent", nodesep=0.3, ranksep=0.45];
+  node [shape=record, fontname="Arial", fontsize=10, color="#91A8C0", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, color="#27678E"];
+  subject [label="{QuizAttempt\n(Subject)|- observers : list[QuizObserver]\l|+ attach(observer)\l+ detach(observer)\l- notify(event)\l}", style="rounded,filled", fillcolor="#E5F2FA"];
+  observer [label="{QuizObserver\n(Observer)|+ update(event)\l}", style="rounded,filled", fillcolor="#EEF4F9"];
+  log [label="{EventLogObserver|- messages : list[str]\l|+ update(event)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  stats [label="{QuizStatisticsObserver|+ answers_seen : int\l+ correct_answers : int\l+ completions_seen : int\l|+ update(event)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  event [label="{QuizEvent|AnswerEvaluated\lQuizCompleted\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  subject -> observer [dir=both, arrowtail=odiamond, arrowhead=none, label="notifies 0..*"];
+  log -> observer [arrowhead=empty, label="implements"];
+  stats -> observer [arrowhead=empty, label="implements"];
+  subject -> event [label="publishes"];
+  observer -> event [label="receives"];
+}

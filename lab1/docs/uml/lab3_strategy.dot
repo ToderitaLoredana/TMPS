@@ -1,0 +1,14 @@
+digraph Strategy {
+  graph [rankdir=TB, bgcolor="transparent", nodesep=0.35, ranksep=0.5];
+  node [shape=record, fontname="Arial", fontsize=10.5, color="#91A8C0", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9.5, color="#27678E"];
+  context [label="{QuizAttempt\n(Context)|- scoring : ScoringStrategy\l|+ submit(...) : Answer\l}", style="rounded,filled", fillcolor="#E5F2FA"];
+  strategy [label="{ScoringStrategy\n(Strategy)|+ score(question, choice) : float\l+ max_points(question) : float\l}", style="rounded,filled", fillcolor="#EEF4F9"];
+  simple [label="{SimpleScoring|+ score(...)\l+ max_points(...)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  negative [label="{NegativeMarkingScoring|- penalty : float\l|+ score(...)\l+ max_points(...)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  weighted [label="{WeightedByDifficultyScoring|- weights : dict\l|+ score(...)\l+ max_points(...)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  context -> strategy [dir=both, arrowtail=odiamond, arrowhead=none, label="uses"];
+  simple -> strategy [arrowhead=empty, label="implements"];
+  negative -> strategy [arrowhead=empty, label="implements"];
+  weighted -> strategy [arrowhead=empty, label="implements"];
+}

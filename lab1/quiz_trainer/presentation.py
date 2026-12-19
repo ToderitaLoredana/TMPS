@@ -4,7 +4,7 @@ Two narrow roles instead of one wide interface: QuizView reports progress
 while the quiz is running, ResultPresenter renders the finished result. A
 client that only needs a final summary depends on the second one alone.
 """
-
+# controls how information is presented to the user
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

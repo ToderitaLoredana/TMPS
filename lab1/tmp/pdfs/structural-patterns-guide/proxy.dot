@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          runner [label="{QuizRunner|+ run()}", fillcolor="#EDF5FA"];
+          session [label="QuizSession"]; proxy [label="{AuthorizedQuizProxy|- subject|- policy|- role|+ run()}", fillcolor="#EAF7F0"];
+          policy [label="{AccessPolicy|+ allows(role)}"];
+          session -> runner [arrowhead=empty]; proxy -> runner [arrowhead=empty];
+          proxy -> session [label="delegates if allowed"]; proxy -> policy [label="checks"];
+        }

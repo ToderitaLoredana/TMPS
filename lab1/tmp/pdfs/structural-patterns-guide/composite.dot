@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          component [label="{Component|+ operation()}", fillcolor="#EDF5FA"];
+          leaf [label="{Leaf|+ operation()}"];
+          composite [label="{Composite|- children|+ add()|+ operation()}", fillcolor="#FFF4E5"];
+          leaf -> component [arrowhead=empty]; composite -> component [arrowhead=empty];
+          composite -> component [dir=both, arrowtail=diamond, arrowhead=none, label="children"];
+        }

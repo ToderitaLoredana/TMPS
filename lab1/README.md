@@ -1,4 +1,100 @@
-# TMPS — Laboratory 1: SOLID Principles
+# Quiz Trainer — TMPS Laboratories
+
+## Laboratory 3: Behavioral Design Patterns
+
+The Quiz Trainer now demonstrates three cooperating behavioral patterns:
+**State**, **Strategy**, and **Observer**. The integrated execution path is:
+
+```text
+QuizSession -> QuizAttempt -> RunningState
+            -> ScoringStrategy -> QuizObserver
+```
+
+- `QuizAttempt` is the State context; `ReadyState`, `RunningState`, and
+  `CompletedState` own phase-specific behavior.
+- `ScoringStrategy` is interchangeable at runtime through `SimpleScoring`,
+  `NegativeMarkingScoring`, and `WeightedByDifficultyScoring`.
+- `QuizAttempt` is also the Observer subject; `EventLogObserver` and
+  `QuizStatisticsObserver` react independently to immutable quiz events.
+
+Run the deterministic behavioral-pattern demonstration from this directory:
+
+```bash
+python3 main.py behavioral-demo
+```
+
+Run the behavioral tests only:
+
+```bash
+python3 -m unittest discover -s tests_behavioral -v
+```
+
+The submission-ready report is
+`output/pdf/lab3_behavioral_design_patterns_report.pdf`; its LaTeX source is
+`lab3_behavioral_report.tex`, and the UML sources are under `docs/uml/`.
+
+## Laboratory 2: Structural Design Patterns
+
+The same Quiz Trainer now demonstrates three interacting structural patterns:
+**Decorator**, **Proxy**, and **Facade**. The integrated execution path is:
+
+```text
+client -> QuizApplicationFacade -> AuthorizedQuizProxy -> QuizSession
+       -> LimitedQuestionBank -> ShuffledQuestionBank -> base QuestionBank
+```
+
+- `QuestionBankDecorator` is the common Decorator base;
+  `ShuffledQuestionBank` and `LimitedQuestionBank` are stackable concrete
+  decorators.
+- `QuizRunner` is the Proxy subject interface; `QuizSession` is the real
+  subject and `AuthorizedQuizProxy` is the protection proxy.
+- `QuizApplicationFacade.run_quiz()` hides Factory Method creation,
+  decorator composition, Builder assembly, and protected execution.
+
+Run the deterministic structural-pattern demonstration from this directory:
+
+```bash
+python3 main.py structural-demo
+```
+
+Run all tests with one command:
+
+```bash
+python3 -m unittest discover -v
+```
+
+The Lab 2 report sources are [`lab2_structural_report.md`](lab2_structural_report.md)
+and [`docs/uml/lab2_structural_patterns.mmd`](docs/uml/lab2_structural_patterns.mmd).
+The submission-ready PDF is generated at
+`output/pdf/lab2_structural_patterns_report.pdf`.
+
+## Laboratory 1: Creational Design Patterns
+
+The project started in Laboratory 0 and now also demonstrates three
+creational patterns: **Builder**, **Prototype**, and **Factory Method**.
+
+- `Question.clone()` implements Prototype and is used to derive the Lab 1
+  question set from a reusable question template.
+- `QuestionBankCreator.create_bank()` is the Factory Method overridden by
+  fixed and shuffled bank creators.
+- `QuizSessionBuilder` assembles and validates a complete `QuizSession` step
+  by step.
+
+Run `python3 main.py demo` for reproducible demonstrations or `python3 main.py`
+for the interactive quiz. Run the new tests with:
+
+```bash
+python3 -m unittest discover -s tests_creational -v
+```
+
+The complete explanation and laboratory analysis are in
+[`lab1_creational_report.md`](lab1_creational_report.md).
+
+Explicațiile detaliate în limba română și diagramele UML pentru pattern-urile
+creaționale și principiile SOLID sunt în
+[`design_patterns_and_solid_uml.md`](design_patterns_and_solid_uml.md).
+
+## Laboratory 0 foundation: SOLID Principles
 
 **Topic:** SOLID Principles
 **Project:** Quiz Trainer — a console multiple-choice quiz engine
@@ -42,8 +138,6 @@ Scenarios 1 and 2 replay **identical answers**; only the scoring strategy
 differs, so 6 correct answers out of 8 produce 75.0% under simple scoring and
 62.5% under negative marking.
 
-Run the automated tests with `python3 -m unittest discover -v`.
-
 ## Project structure
 
 ```
@@ -59,7 +153,8 @@ lab1/
 │   ├── presentation.py          QuizView, ResultPresenter (ABCs) + console implementations
 │   ├── session.py               QuizSession — the high-level orchestrator
 │   └── sample_data.py           the question set (questions about SOLID)
-└── tests/                       automated unit and integration tests
+├── lab1_report.md               formal laboratory report
+└── .gitignore                   ignores Python cache files
 ```
 
 ### Module responsibilities

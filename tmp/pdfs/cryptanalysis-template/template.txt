@@ -1,0 +1,399 @@
+MINISTRY OF EDUCATION, CULTURE AND RESEARCH OF THE
+               REPUBLIC OF MOLDOVA
+
+
+        Technical University of Moldova
+  Faculty of Computers, Informatics and Microelectronics
+   Department of Software and Automation Engineering
+
+
+
+
+                   Tacu Loredana
+                        FAF-242
+
+
+
+
+                   REPORT
+        Laboratory Work No. 2
+     Cryptanalysis of Monoalphabetic
+
+                 Ciphers Variant 2
+
+
+
+
+                                                           Checked by:
+                                                             Zaica Maia
+                    Department of Software and Automation Engineering
+                  Faculty of Computers, Informatics and Microelectronics
+
+
+
+
+                UTM Chisinau – 2026
+Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis
+
+
+1 Purpose of the Laboratory Work
+
+The purpose of this laboratory work is to recover an English plaintext encrypted with a
+monoalphabetic substitution cipher. The work applies statistical cryptanalysis rather than
+brute force: letter frequencies, repeated digraphs and trigraphs, short-word patterns, and
+English language structure are combined until a complete one-to-one substitution is ob
+tained.
+The practical objectives are:
+
+  1. implement frequency and n-gram analysis in Python;
+
+  2. generate an initial substitution from standard English frequencies;
+  3. refine the substitution interactively from repeated word patterns;
+
+  4. recover the plaintext and reconstruct the encryption alphabet;
+
+  5. verify the solution with automated tests.
+
+
+
+2 Problem Conditions and Variant Selection
+
+The assignment states that only letters are encrypted; spaces, punctuation, digits, and
+other symbols remain unchanged. The original message is assumed to be in English.
+Each student uses the variant corresponding to their position in the group list.
+The student is number 25 in a group of 29. The supplied handout contains 23 variants,
+so the variant list repeats cyclically. Therefore,
+                                ((25 − 1) mod 23) + 1 = 2,
+and this report solves Variant 2. The ciphertext contains 2,473 English letters.
+
+
+
+3 Theoretical Background
+
+For a ciphertext with N letters, the observed frequency of a cipher letter c is
+
+                                  f(c) = n(c)
+
+                                           N· 100%,
+where n(c) is the number of occurrences of c. In ordinary English, the most frequent
+letters are usually close to the order ETAOINSHRDLU. A monoalphabetic substitution
+      preserves these overall counts because every plaintext letter always maps to the same
+      cipher letter. It does not, however, preserve the letter labels themselves.
+      Frequency ranking alone is only a starting hypothesis. Natural texts are finite, so their
+      frequencies differ from the language average. Repeated short patterns are stronger ev
+      idence: common three-letter words such as the and and, repeated doubled letters, and
+      recognizable word shapes constrain several substitutions at once. The substitutions are
+      then checked across the whole text; a correct assignment should improve many words
+      simultaneously.
+
+                                                              1
+       Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis 4 Python
+
+
+
+      Implementation
+
+      The solution is divided into three files:
+
+           • frequency_analysis.py contains reusable counting, ranking, substitution, n gram,
+              and key-reconstruction functions;
+
+           • main.py provides the command-line analysis and interactive CIPHER=PLAIN re
+             finement prompt;
+
+           • solve_variant2.py stores the verified final mapping and prints the full plaintext and
+             reconstructed encryption alphabet.
+
+      The central statistical and substitution operations are shown below.
+
+                                 Listing 1: Core frequency and substitution functions
+ 1
+ 2   ENGLISH_FREQUENCY_ORDER = "ETAOINSHRDLUCMWFGYPBVKJXQZ"
+3
+4
+ 5 @dataclass(frozen=True)
+ 6 class LetterStatistic:
+ 7 count: int
+
+ 8 percentage: float
+ 9
+10
+11 def letters_only(text: str) -> str:
+12 """Return uppercase English letters, ignoring every other character.""" 13 return "".join(character for
+character in text.upper() if character in ALPHABET)
+14
+15
+16 def letter_statistics(text: str) -> dict[str, LetterStatistic]: 17 """Count A-Z and calculate percentages over
+the letters in ``text``.""" 18 normalized = letters_only(text)
+19 counts = Counter(normalized)
+
+20 total = len(normalized)
+21
+22 return {
+23 letter: LetterStatistic(
+24 count=counts[letter],
+
+25 percentage=(counts[letter] * 100.0 / total if total else 0.0), 26 )
+
+27 for letter in ALPHABET
+
+28 }
+29
+30
+31   def ranked_cipher_letters(text: str) -> list[str]:
+32   """Return letters that occur in ``text``, ordered by decreasing count.""" 33 counts =
+Counter(letters_only(text))
+34 return sorted(counts, key=lambda letter: (-counts[letter], ALPHABET.index( letter)))
+35
+36
+37def initial_frequency_mapping(ciphertext: str) -> dict[str, str]: 38 """Suggest cipher-to-plain substitutions
+by matching frequency ranks."""
+
+
+
+                                                      2
+                                        Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis
+
+
+39   return dict(zip(ranked_cipher_letters(ciphertext), ENGLISH_FREQUENCY_ORDER ))
+40
+41
+42 def apply_substitution(text: str, cipher_to_plain: dict[str, str]) -> str: 43 """Apply a cipher-to-plaintext
+mapping while preserving case and punctuation."""
+44 normalized_mapping = {
+
+45 cipher.upper(): plain.upper()
+
+46 for cipher, plain in cipher_to_plain.items()
+
+47 }
+
+48 output: list[str] = []
+49
+50 for character in text:
+51 upper = character.upper()
+52 if upper not in normalized_mapping:
+
+53 output.append(character)
+
+
+
+      The implementation preserves case, spacing, punctuation, digits, and symbols. Only
+      char acters from A to Z participate in the analysis. Manual updates are constrained to
+      one ci pher letter and one plaintext letter, and duplicate plaintext assignments are
+      removed so the candidate remains a valid substitution.
+
+
+
+      5 Initial Frequency Analysis
+
+      The automatic analysis was executed with:
+
+                             python3 main.py ciphertext_v2.txt --non-interactive
+
+
+
+
+             Figure 1: Letter counts and the most common digraphs and trigraphs for Variant 2.
+The complete frequency table is:
+
+                                           3
+                             Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis
+
+
+                              Letter Count Frequency Letter Count Frequency
+                                                     A 21 0.85% N 195 7.89%
+                                                       B 7 0.28% O 79 3.19%
+                                                     C 56 2.26% P 188 7.60%
+                                                     D 59 2.39% Q 111 4.49%
+                                                       E 2 0.08% R 42 1.70%
+                                                      F 64 2.59% S 84 3.40%
+                                                   G 165 6.67% T 185 7.48%
+                                                      H 89 3.60% U 66 2.67%
+                                                   I 169 6.83% V 273 11.04%
+                                                   J 59 2.39% W 250 10.11%
+                                                     K 20 0.81% X 201 8.13%
+                                                        L 15 0.61% Y 5 0.20%
+                                                       M 7 0.28% Z 61 2.47%
+
+
+The dominant cipher symbols are V, W, X, N, and P. The most frequent trigraph is WQV,
+occurring 49 times. This recurrence, especially at word boundaries, provides a stronger
+clue than a raw rank-to-rank substitution.
+
+
+
+
+Figure 2: Expected English frequencies and the observed frequencies after the recovered substi
+tution is aligned with plaintext letters.
+
+
+The two profiles follow the same general shape. Differences such as the observed
+values for Q, I, and T are expected from a single historical passage rather than an
+unlimited English corpus.
+
+
+
+6 Step-by-Step Cryptanalysis
+
+6.1 Stage 1: Identify the repeated word WQV
+The trigraph WQV occurs 49 times and appears where an article is grammatically likely.
+Testing WQV=THE gives W->T, Q->H, and V->E. The frequent one-letter word t then
+gives T->A. Context and repeated endings support N->O and G->N.
+
+                                        4
+              Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis
+
+
+
+
+      Figure 3: First substitutions reveal the repeated word the and several word shapes.
+
+
+6.2 Stage 2: Use word structure and cryptographic vocabulary
+
+The partial output exposes patterns that are consistent throughout the passage. For ex
+ample, hifuwnsnjf becomes cryptology, and hifuwnjituqf becomes cryptography. These
+words determine H->C, I->R, F->Y, U->P, S->L, and J->G. The words tgo=and,
+ngsf=only, and cni=for confirm additional letters across many sentences.
+
+
+
+
+    Figure 4: Sixteen substitutions are sufficient to expose the English sentence structure.
+
+
+6.3 Stage 3: Resolve the rare letters
+
+The last symbols occur rarely, so they are determined from complete word patterns
+rather than global frequency:
+
+   • bdtpx=quasi gives B->Q;
+
+   • udmmsv=puzzle gives M->Z;
+
+   • vythwsf=exactly gives Y->X;
+
+   • edpw=just gives E->J;
+
+   • qtkv=have gives K->V;
+   • sxlvrxpv=likewise gives L->K.
+
+                                            5
+                              Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis
+
+
+At this point every cipher symbol maps to a unique plaintext letter and the entire
+passage is readable.
+
+
+
+7 Recovered Key and Plaintext
+
+
+
+
+        Figure 5: Complete substitution key and the opening of the recovered plaintext.
+
+
+The recovered encryption alphabet, written under the ordinary alphabet, is:
+
+                     Plain : ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                     Cipher: TAHOVCJQXELSZGNUBIPWDKRYFM
+
+Equivalently, the decryption mapping is:
+
+                             A:B B:Q C:F D:U E:J F:Y G:N H:C I:R J:G K:V L:K M:Z
+                            N:O O:D P:S Q:H R:W S:L T:A U:P V:E W:T X:I Y:X Z:M
+
+The opening plaintext is:
+
+     The addition of secrecy to the transformations produced cryptography. True,
+     it was more of a game than anything else—it sought to delay comprehension
+     for only the shortest possible time, not the longest—and the cryptanalysis
+     was, likewise, just a puzzle. Egypt’s was thus a quasi cryptology in contrast
+     to the deadly serious science of today.
+
+The complete program-produced plaintext is included in Appendix A. A few words run to
+gether or contain unexpected capitals because those typographical artifacts are already
+present in the supplied ciphertext extraction; the substitution process deliberately pre
+serves every non-letter character and its position.
+                                             6
+Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis 8 Testing and
+
+
+
+Validation
+
+The project includes unit tests for frequency percentages, frequency ranking,
+overlapping n-grams, case and punctuation preservation, mapping parsing, one-to-one
+key reconstruc tion, the command-line interface, and the Variant 2 solution. The
+command
+
+                                  python3 -m unittest discover -s tests -v
+
+passes all ten tests.
+The final Variant 2 tests verify two independent results: the plaintext begins with the ex
+pected sentence The addition of secrecy..., and inversion of the cipher-to-plain mapping
+produces the 26-letter encryption alphabet TAHOVCJQXELSZGNUBIPWDKRYFM. The
+map ping contains all 26 cipher letters and all 26 plaintext letters exactly once.
+
+
+
+9 Conclusion and Critical Analysis
+
+This laboratory work recovered Variant 2 without knowledge of the key. Python
+automated the mechanical part of the attack—counting 2,473 letters, ranking
+frequencies, finding repeated n-grams, applying candidate substitutions, and
+reconstructing the key. Human language reasoning resolved the ambiguity left by
+frequency ranking.
+The most useful clue was not simply the most frequent single symbol. The repeated tri
+graph WQV strongly suggested the, and that hypothesis improved many sentences at
+once. Recognizable domain words such as cryptology and cryptography then revealed
+several letters in a single step. Rare letters such as J, Q, X, and Z could only be resolved
+reliably after most of the surrounding words were known.
+The experiment also shows the main weakness of monoalphabetic substitution: it hides
+the letter labels but preserves frequency, repeated patterns, and word structure. A suffi
+ciently long ciphertext therefore leaks enough statistical information for practical
+recovery. The final result is a complete one-to-one key and a readable plaintext, with all
+automated tests passing.
+                                                                   7
+Laboratory Work No. 2 Monoalphabetic Cipher Cryptanalysis A Complete
+
+
+
+Decrypted Plaintext
+
+The text below is the exact output of applying the recovered substitution to the supplied
+Variant 2 ciphertext. Source spacing and capitalization are preserved.
+ The addition of secrecy to the transformations producedcryptography. True, it was more of a game than anything else--it
+ soughtto delay comprehension for only the shortest possible time, not thelongest--and the cryptanalysis was, likewise, just a
+ puzzle. Egypt's wasthus a quasi cryptology in contrast to the deadly serious science of today.Yet great things have small
+ beginnings, and these hieroglyphs didinclude, though in an imperfect fashion, the two elements of secrecy andtransformation
+ that comprise the essential attributes of the science. Andso cryptology was born. In its first 3,000 years, it did not grow steadily.
+ Cryptology aroseindependently in many places, and in most of them it died the deaths ofits civilizations. In other places, it
+ survived, embedded in a literature,and from this the next generation could climb to higher levels.But progress was slow and
+ jerky. More was lost than retained. Much of thehistory of cryptology of this time is a patchwork, a crazy quilt ofunrelated items,
+ sprouting, flourishing, withering. Only toward theWestern Renaissance does the accreting knowledge begin to build up
+ amomentum. The story of cryptology during these years is, in other words,exactly the story of mankind. China, the only high
+ civilization of antiquity to use ideographicwriting, seems never to have developed much real cryptography --perhaps for that
+ reason. In one case known for military purposes, the11th-century compilation, Wu-ching tsung-yao ("Essentials from
+ MilitaryClassics"), recommended a true if small code. To a list of 40 plaintextitems, ranging from requests for bows and arrows
+ to the report of avictory, the correspondents would assign the first 40 ideograms of apoem. Then, when a lieutenant wished, for
+ example, to request morearrows, he was to Write the corresponding ideogram at a specified placeon an ordinary dispatch and
+ stamp his seal on it.In China's great neighbor to the west, India, whose civilizationlikewise developed early and to high estate,
+ several forms of secretcommunications were known and, a Pparently, practiced. The Artha-sastra, a classic work on statecraft
+ attributed to Kautilya, in describingthe espionage service of India as practically riddling the country withs Pies, recommended
+ that the officers of the institutes of GBP spionage givetheir spies their assignments by secret writing.Perhaps most interesting to
+ cryptologists, amateur orprofessional, is that Vatsyayana's famous textbook of erotics, the Kamasutra,lists secret writing as one
+ of the 64 arts, or yogas, that womenshould know and practice. The fourth great civilization of antiquity, theMesopo-tamian,
+ rather paralleled Egypt early in its cryptographicevolution, but then surpassed it. Thus, in the last period of cuneiformwriting, in
+ colophons written at Uruk (in present-day Iraq) under theSeleucid kings in the last few score years before the Christian
+ era,occasional scribes converted their names into numbers. Theencipherment--if such it be--may have been only for
+ amusement or toshow off.
+
+
+
+
+                                                                   8
+

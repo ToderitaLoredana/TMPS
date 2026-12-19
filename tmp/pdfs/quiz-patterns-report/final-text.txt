@@ -1,0 +1,291 @@
+MINISTRY OF EDUCATION, CULTURE AND RESEARCH OF THE
+               REPUBLIC OF MOLDOVA
+
+
+         Technical University of Moldova
+   Faculty of Computers, Informatics and Microelectronics
+     Department of Software and Automation Engineering
+
+
+
+
+                     Tacu Loredana
+                         FAF-242
+
+
+
+
+                    REPORT
+           Laboratory Work No. 1
+
+            Creational Design Patterns
+                  Project: Quiz Trainer
+
+
+
+
+                                                                     Checked by:
+                                                                Istrati Daniel, PhD
+                                Department of Software and Automation Engineering
+                              Faculty of Computers, Informatics and Microelectronics
+
+
+
+
+                   UTM Chisinau - 2026
+Laboratory Work No. 1 Creational Design Patterns
+
+
+
+ 1 Purpose of the Laboratory Work
+ The purpose of this laboratory work is to study creational design patterns and integrate three of them
+ into the Quiz Trainer project developed in Laboratory Work No. 0. The selected patterns are Builder,
+ Prototype, and Factory Method. The work also preserves the previously implemented SOLID
+ architecture.
+ The practical objectives are:
+  – identify object-creation responsibilities in the existing application;
+  – implement three creational design patterns using the project abstractions;
+  – demonstrate how the patterns collaborate during one quiz run;
+  – document the canonical participants and their project-specific counterparts;
+  – verify the implementation with automated tests and reproducible demo scenarios.
+
+
+ 2 Problem Conditions
+ The laboratory requires three creational design patterns from Singleton, Builder, Prototype, Object
+ Pooling, Factory Method, and Abstract Factory. The solution must extend the same Quiz Trainer
+ project rather than replace its original SOLID design.
+ Builder, Prototype, and Factory Method were selected because they solve concrete creation problems
+ already present in the application: assembling a session with several collaborators, deriving similar
+ questions from a configured template, and choosing a question-bank implementation without coupling
+ the client to concrete products.
+
+
+ 3 Theoretical Background
+ Creational design patterns control class instantiation and object construction. Class-creation patterns
+ rely primarily on inheritance, while object-creation patterns rely on delegation. Factory Method is a
+ class-creation pattern. Builder and Prototype are object-creation patterns.
+
+      Pattern              Canonical intent                        Project role
+
+      Builder              Separate construction from              Build and validate QuizSession step by
+                           representation.                         step.
+
+      Prototype            Create objects by cloning initialized   Clone configured Question objects.
+                           instances.
+
+      Factory Method       Let creators choose a related derived   Choose fixed or shuffled QuestionBank
+                           product.                                products.
+
+
+
+ 4 Project Architecture
+ Quiz Trainer separates domain data, question selection, scoring, answer input, presentation, and
+ workflow coordination. The creational layer adds builders.py and factories.py, while
+ Question.clone() extends the domain model.
+
+
+
+
+                                                         1
+Laboratory Work No. 1 Creational Design Patterns
+
+
+
+
+              Figure 1: QuizSession depends on abstractions introduced by the Lab 0 SOLID design.
+
+
+ 5 Implemented Creational Design Patterns
+ 5.1 Builder
+ Builder separates object construction from representation so that the same construction process can
+ produce different representations. The canonical participants are Director, Builder, ConcreteBuilder,
+ and Product.
+ In the project, build_session() acts as the Director, QuizSessionBuilder combines the Builder
+ and ConcreteBuilder roles, and QuizSession is the Product. The Python implementation does not
+ require a separate abstract Builder while only one product representation exists.
+
+
+
+
+                             Figure 2: Builder participants mapped to Quiz Trainer.
+
+ Builder implementation
+  session = (
+      QuizSessionBuilder()
+      .with_bank(bank)
+      .with_scoring(SimpleScoring())
+      .with_answer_source(ScriptedAnswerSource(answers))
+      .with_view(ConsoleView())
+      .with_presenter(ConsolePresenter())
+      .build()
+  )
+
+ Every with_* method stores one collaborator and returns the same builder, producing a fluent API.
+ The build() method collects missing components and raises ValueError before an invalid session
+
+
+                                                      2
+Laboratory Work No. 1 Creational Design Patterns
+
+
+
+ can be created. Once validation succeeds, it passes the five collaborators to the QuizSession
+ constructor.
+
+ Functional effect
+  – interactive and scripted sessions use the same construction process;
+  – incomplete configurations fail immediately at build time;
+  – each scenario clearly identifies the selected collaborators;
+  – future representations can be introduced through another ConcreteBuilder.
+
+ 5.2 Prototype
+ Prototype creates objects from initialized instances intended for cloning. A collection or cache may
+ retain reusable prototypes. The canonical participants are Client, Prototype, and ConcretePrototype.
+ The function creational_questions() is the Client. The frozen dataclass Question supplies the
+ Prototype     contract and    ConcretePrototype     implementation.     The   local    object
+ definition_prototype is the initialized prototype.
+
+
+
+
+                          Figure 3: Prototype participants mapped to Question cloning.
+
+ Prototype implementation
+  def clone(self, **changes: object) -> Question:
+      return replace(self, **changes)
+
+  definition_prototype.clone(
+      id=102,
+      text="Which pattern creates objects by cloning a Prototype?",
+      correct_index=1,
+  )
+
+ The clone inherits common options and difficulty from the prototype while replacing its identity, text,
+ and correct answer. dataclasses.replace() creates a separate instance and triggers the same
+ Question.__post_init__() validation. Because Question is frozen, cloning cannot modify the
+ original object.
+
+ Functional effect
+  – shared question configuration is declared once;
+  – each clone remains independent and immutable;
+  – the Lab 1 question set can be extended without repeating full constructors;
+  – the quiz engine processes clones exactly like directly constructed questions.
+
+ 5.3 Factory Method
+ Factory Method creates one instance from several related derived classes and is commonly used with
+ other creational patterns. Its canonical participants are Creator, ConcreteCreator, Product, and
+ ConcreteProduct.
+ QuestionBankCreator           is      the      Creator.    FixedQuestionBankCreator and
+ ShuffledQuestionBankCreator are ConcreteCreators. QuestionBank is the Product
+ abstraction, implemented by the fixed and shuffled ConcreteProducts.
+
+
+                                                      3
+Laboratory Work No. 1 Creational Design Patterns
+
+
+
+
+                    Figure 4: Factory Method participants mapped to question-bank creation.
+
+ Factory Method implementation
+  class QuestionBankCreator(ABC):
+      @abstractmethod
+      def create_bank(self, questions) -> QuestionBank:
+          ...
+
+  class FixedQuestionBankCreator(QuestionBankCreator):
+      def create_bank(self, questions) -> QuestionBank:
+          return InMemoryQuestionBank(questions)
+
+  class ShuffledQuestionBankCreator(QuestionBankCreator):
+      def create_bank(self, questions) -> QuestionBank:
+          source = InMemoryQuestionBank(questions)
+          return ShuffledQuestionBank(
+              source, size=self._size, seed=self._seed
+          )
+
+ The client invokes one method, create_bank(), while the concrete creator selects the actual bank.
+ The fixed creator preserves declaration order. The shuffled creator changes order, optionally limits the
+ number of questions, and accepts a seed for reproducible runs.
+
+ Functional effect
+  – the fixed mode asks every question in declaration order;
+  – the shuffled mode changes order and can select a smaller quiz;
+  – a seed keeps demonstration and test output reproducible;
+  – new storage products can be added without changing QuizSession.
+
+
+ 6 Combined Runtime Flow
+ The third demo scenario shows all three patterns in one execution. Prototype first creates six Question
+ objects. Factory Method creates a ShuffledQuestionBank limited to four items with seed 7. Builder then
+ combines that bank with weighted scoring, scripted answers, ConsoleView, and
+ SummaryOnlyPresenter.
+  session = build_session(
+      creator=ShuffledQuestionBankCreator(size=4, seed=7),
+      scoring=WeightedByDifficultyScoring(),
+      answer_source=ScriptedAnswerSource((2, 0, 0, 1)),
+      presenter=SummaryOnlyPresenter(),
+  )
+  session.run()
+
+ The resulting question order is 105, 101, 106, and 104. Weighted scoring awards 3, 1, 3, and 2 points,
+ producing 9.0 out of 9.0. The creation mechanism changes, but QuizSession.run() remains
+ unchanged.
+
+
+ 7 SOLID Principles Preserved from Laboratory Work No. 0
+ 7.1 Single Responsibility Principle
+ Question selection, answer input, scoring, live presentation, result presentation, and workflow
+ coordination remain separate responsibilities. A change to result formatting does not modify scoring or
+ session orchestration.
+
+
+                                                     4
+Laboratory Work No. 1 Creational Design Patterns
+
+
+
+ 7.2 Open/Closed Principle
+ New scoring strategies, banks, creators, answer sources, or presenters can be introduced through new
+ implementations. QuizSession contains no type checks for concrete collaborators.
+
+ 7.3 Dependency Inversion Principle
+ QuizSession depends on QuestionBank, ScoringStrategy, AnswerSource, QuizView, and
+ ResultPresenter abstractions. The composition root and Builder select concrete implementations and
+ inject them into the high-level workflow.
+
+
+ 8 Verification
+ The automated suite verifies the following observable behavior:
+  – a clone can change selected fields without modifying its prototype;
+  – the fixed creator preserves question order;
+  – the shuffled creator produces a seeded limited bank;
+  – the Builder creates a runnable session;
+  – the Builder rejects incomplete configurations;
+  – the command-line demo runs the creational-pattern question set.
+  python3 -m unittest discover -s tests_creational -v
+  python3 main.py demo
+
+
+ 9 Conclusions
+ The laboratory integrates three creational patterns into an existing project without replacing its SOLID
+ design. Builder controls and validates the construction of a complex session. Prototype derives
+ independent questions from a configured instance. Factory Method chooses a question-bank product
+ through a common creator interface.
+ The three patterns form one coherent pipeline: Prototype creates the domain objects, Factory Method
+ selects their container and ordering policy, and Builder assembles the final executable session. This
+ separation keeps the quiz workflow stable while allowing creation policies to evolve independently.
+
+
+ References
+ 1. Gamma, E., Helm, R., Johnson, R., Vlissides, J. Design Patterns: Elements of Reusable
+ Object-Oriented Software. Addison-Wesley, 1994.
+ 2. TMPS course materials, Creational Design Patterns, Technical University of Moldova.
+ 3. Python documentation: dataclasses, abstract base classes, and type annotations.
+
+
+
+
+                                                     5
+

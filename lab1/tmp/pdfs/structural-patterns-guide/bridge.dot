@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          abstraction [label="{Abstraction|- implementor|+ operation()}", fillcolor="#EDF5FA"];
+          refined [label="RefinedAbstraction"];
+          implementor [label="{Implementor|+ operation_impl()}", fillcolor="#EAF7F0"];
+          concrete [label="ConcreteImplementor"];
+          refined -> abstraction [arrowhead=empty]; abstraction -> implementor [label="delegates"];
+          concrete -> implementor [arrowhead=empty];
+        }

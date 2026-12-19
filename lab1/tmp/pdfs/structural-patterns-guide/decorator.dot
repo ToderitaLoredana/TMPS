@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          bank [label="{QuestionBank|+ get_questions()}", fillcolor="#EDF5FA"];
+          memory [label="InMemoryQuestionBank"];
+          decorator [label="{QuestionBankDecorator|- source: QuestionBank|+ get_questions()}", fillcolor="#FFF4E5"];
+          shuffle [label="ShuffledQuestionBank"];
+          limit [label="LimitedQuestionBank"];
+          memory -> bank [arrowhead=empty]; decorator -> bank [arrowhead=empty];
+          shuffle -> decorator [arrowhead=empty]; limit -> decorator [arrowhead=empty];
+          decorator -> bank [dir=both, arrowtail=odiamond, arrowhead=none, label="wraps"];
+        }

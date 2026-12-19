@@ -3,10 +3,10 @@
 These objects carry data between collaborators. They depend on nothing else
 in the project, which keeps every other module free to change independently.
 """
-
+#define the main data objects used in the quiz trainer: Question, Answer, QuizResult, Difficulty, and PASS_PERCENTAGE.
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 
 PASS_PERCENTAGE = 60.0
@@ -45,6 +45,11 @@ class Question:
     @property
     def correct_option(self) -> str:
         return self.options[self.correct_index]
+
+# creates a clone of the parent class, without coupling them
+    def clone(self, **changes: object) -> Question:
+        """Create an independent question derived from this prototype."""
+        return replace(self, **changes)
 
 
 @dataclass(frozen=True)

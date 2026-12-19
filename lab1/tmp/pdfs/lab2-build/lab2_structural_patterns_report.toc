@@ -1,0 +1,22 @@
+\contentsline {section}{\numberline {1}Purpose of the Laboratory Work}{2}{section.1}%
+\contentsline {section}{\numberline {2}Domain Description}{2}{section.2}%
+\contentsline {section}{\numberline {3}Decorator Pattern}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Intent and fit}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Implemented class diagram}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Core implementation}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Unit tests}{4}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Proxy Pattern}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Intent and fit}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Implemented class diagram}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Core implementation}{5}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Unit tests}{6}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Facade Pattern}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Intent and fit}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Implemented class diagram}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Core implementation}{6}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Unit tests}{7}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Pattern Interaction and Reuse of Laboratory Work No. 1}{7}{section.6}%
+\contentsline {section}{\numberline {7}Automated Test Evidence}{8}{section.7}%
+\contentsline {section}{\numberline {8}Runnable Demonstration}{9}{section.8}%
+\contentsline {section}{\numberline {9}Defense and Change Request}{9}{section.9}%
+\contentsline {section}{\numberline {10}Conclusions}{10}{section.10}%

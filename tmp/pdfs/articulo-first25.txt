@@ -1,0 +1,666 @@
+Creational Patterns
+Abstract Factory (87) Provide an interface for creating families of related or dependent
+     objects without specifying their concrete classes.
+Builder (97) Separate the construction of a complex object from its representation so
+     that the same construction process can create different representations.
+Factory Method (107) Define an interface for creating an object, but let subclasses de-
+     cide which class to instantiate. Factory Method lets a class defer instantiation to
+     subclasses.
+Prototype (117) Specify the kinds of objects to create using a prototypical instance, and
+     create new objects by copying this prototype.
+Singleton (127) Ensure a class only has one instance, and provide a global point of
+     access to it.
+
+
+
+
+Structural Patterns
+Adapter (139) Convert the interface of a class into another interface clients expect.
+    Adapter lets classes work together that couldn't otherwise because of incompat-
+    ible interfaces.
+Bridge (151) Decouple an abstraction from its implementation so that the two can vary
+     independently.
+Composite (163) Compose objects into tree structures to represent part-whole hierar-
+   chies. Composite lets clients treat individual objects and compositions of objects
+   uniformly.
+Decorator (175) Attach additional responsibilities to an object dynamically. Decorators
+    provide a flexible alternative to subclassing for extending functionality.
+Facade (185) Provide a unified interface to a set of interfaces in a subsystem. Facade
+     defines a higher-level interface that makes the subsystem easier to use.
+Flyweight (195) Use sharing to support large numbers of fine-grained objects effi-
+    ciently.
+Proxy (207) Provide a surrogate or placeholder for another object to control access to
+     it.
+Behavioral Patterns
+
+Chain of Responsibility (223) Avoid coupling the sender of a request to its receiver by
+     giving more than one object a chance to handle the request. Chain the receiving
+     objects and pass the request along the chain until an object handles it.
+Command (233) Encapsulate a request as an object, thereby letting you parameter-
+   ize clients with different requests, queue or log requests, and support undoable
+   operations.
+Interpreter (243) Given a language, define a represention for its grammar along with
+      an interpreter that uses the representation to interpret sentences in the language.
+Iterator (257) Provide a way to access the elements of an aggregate object sequentially
+      without exposing its underlying representation.
+Mediator (273) Define an object that encapsulates how a set of objects interact. Me-
+    diator promotes loose coupling by keeping objects from referring to each other
+    explicitly, and it lets you vary their interaction independently.
+Memento (283) Without violating encapsulation, capture and externalize an object's
+   internal state so that the object can be restored to this state later.
+Observer (293) Define a one-to-many dependency between objects so that when one
+     object changes state, all its dependents are notified and updated automatically.
+State (305) Allow an object to alter its behavior when its internal state changes. The
+      object will appear to change its class.
+Strategy (315) Define a family of algorithms, encapsulate each one, and make them
+      interchangeable. Strategy lets the algorithm vary independently from clients that
+      use it.
+Template Method (325) Define the skeleton of an algorithm in an operation, deferring
+    some steps to subclasses. Template Method lets subclasses redefine certain steps
+    of an algorithm without changing the algorithm's structure.
+Visitor (331) Represent an operation to be performed on the elements of an object
+      structure. Visitor lets you define a new operation without changing the classes of
+      the elements on which it operates.
+This page intentionally left blank
+Design Patterns
+Addison-Wesley Professional Computing Series
+Brian W. Kernighan, Consulting Editor
+Matthew H. Austern, Generic Programming and the STL: Using and Extending the C++ Standard Template Library
+David R. Butenhof, Programming with POSIX® Threads
+Brent Callaghan, NFS Illustrated
+Tom Cargill, C++ Programming Style
+William R. Cheswick /Steven M. Bellovin/Aviel D. Rubin, Firewalls and Internet Security, Second Edition: Repelling
+  the Wily Hacker
+David A. Curry, UNIX® System Security: A Guide for Users and System Administrators
+Stephen C. Dewhurst, C++ Gotchas: Avoiding Common Problems in Coding and Design
+Dan Farmer/Wietse Venema, Forensic Discovery
+Erich Gamma/Richard Helm/Ralph Johnson/John Vlissides, Design Patterns: Elements of Reusable Object-
+   Oriented Software
+Erich Gamma/Richard Helm/Ralph Johnson/John Vlissides, Design Patterns CD: Elements of Reusable Object-
+   Oriented Software
+Peter Haggar, Practical Java"" Programming Language Guide
+David R. Hanson, C Interfaces and Implementations: Techniques for Creating Reusable Software
+Mark Harrison/Michael McLennan, Effective Tcl/Tk Programming: Writing Better Programs with Tcl and Tk
+Michi Henning/Steve Vinoski, Advanced CORBA® Programming with C++
+Brian W. Kernighan/Rob Pike, The Practice of Programming
+S. Keshav, An Engineering Approach to Computer Networking: ATM Networks, the Internet, and the Telephone Network
+John Lakos, Large-Scale C++ Software Design
+Scott Meyers, Effective C++ CD: 85 Specific Ways to Improve Your Programs and Designs
+Scott Meyers, Effective C++, Third Edition: 55 Specific Ways to Improve Your Programs and Designs
+Scott Meyers, More Effective C++: 35 New Ways to Improve Your Programs and Designs
+Scott Meyers, Effective STL: 50 Specific Ways to Improve Your Use of the Standard Template Library
+Robert B. Murray, C++ Strategies and Tactics
+David R. Musser/Gillmer J. Derge/Atul Saini, STL Tutorial and Reference Guide, Second Edition:
+   C++ Programming with the Standard Template Library
+John K. Ousterhout, Tel and the Tk Toolkit
+Craig Partridge, Gigabit Networking
+Radia Perlman, Interconnections, Second Edition: Bridges, Routers, Switches, and Internetworking Protocols
+Stephen A. Rago, UNIX® System V Network Programming
+Eric S. Raymond, The Art of UNIX Programming
+Marc J. Rochkind, Advanced UNIX Programming, Second Edition
+Curt Schimmel, UNIX® Systems for Modern Architectures: Symmetric Multiprocessing and Caching for Kernel Programmers
+W. Richard Stevens, TCP/IP Illustrated, Volume 1: The Protocols
+W. Richard Stevens, TCP/IP Illustrated, Volume 3: TCP for Transactions, HTTP, NNTP, and the UNIX®
+   Domain Protocols
+W. Richard Stevens/Bill Fenner/Andrew M. Rudoff, UNIX Network Programming Volume 1, Third Edition: The
+   Sockets Networking API
+W. Richard Stevens/Stephen A. Rago, Advanced Programming in the UNIX® Environment, Second Edition
+W. Richard Stevens/Gary R. Wright, TCP/IP Illustrated Volumes 1-3 Boxed Set
+John Viega/Gary McGraw, Building Secure Software: How to Avoid Security Problems the Right Way
+Gary R. Wright/W. Richard Stevens, TCP/IP Illustrated, Volume 2: The Implementation
+Ruixi Yuan/W. Timothy Strayer, Virtual Private Networks: Technologies and Solutions
+
+
+
+
+Visit www.awprofessional.com/series/professionalcomputing for more information about these titles.
+              Design Patterns
+Elements of Reusable Object-Oriented Software
+
+
+
+
+                          Erich Gamma
+
+                          Richard Helm
+
+                         Ralph Johnson
+
+                          John Vlissides
+
+
+
+
+       Boston • San Francisco • New York • Toronto • Montreal
+                 London • Munich • Paris • Madrid
+        Capetown • Sidney • Tokyo • Singapore • Mexico City
+Material from A Pattern Language: Towns/Buildings/Construction by Christopher Alexander,
+copyright © 1977 by Christopher Alexander is reprinted by permission of Oxford University
+Press, Inc.
+
+Many of the designations used by manufacturers and sellers to distinguish their products are claimed as
+trademarks. Where those designations appear in this book, and we were aware of a trademark claim, the
+designations have been printed in initial capital letters or in all capitals.
+
+The author and publisher have taken care in the preparation of this book, but make no expressed or
+implied warranty of any kind and assume no responsibility for errors or omissions. No liability is
+assumed for incidental or consequential damages in connection with or arising out of the use of the
+information or programs contained herein.
+
+The publisher offers discounts on this book when ordered in quantity for special sales. For more informa-
+tion, please contact:
+
+Pearson Education Corporate Sales Division
+201 W. 103rd Street
+Indianapolis, IN 46290
+(800) 428-5331
+corpsales@pearsoned.com
+
+Visit AW on the Web: www.awprofessional.com
+
+Library of Congress Cataloging-in-Publication Data
+Design Patterns : elements of reusable object-oriented software / Erich Gamma ... [et al.].
+           p. cm.—(Addison-Wesley professional computing series)
+      Includes bibliographical references and index.
+      ISBN 0-201-63361-2
+      1. Object-oriented programming (Computer science) 2. Computer software—Reusability.
+   I. Gamma, Erich. II. Series.
+  QA76.64.D47 1994
+  005.1'2-dc20                                                                       94-34264
+                                                                                            CIP
+
+Copyright © 1995 by Addison-Wesley
+
+All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or
+transmitted, in any form, or by any means, electronic, mechanical, photocopying, recording, or other-
+wise, without the prior consent of the publisher. Printed in the United States of America. Published
+simultaneously in Canada.
+
+Cover art © M.C. Escher/Cordon Art - Baarn - Holland. All rights reserved.
+
+
+
+ ISBN 0-201-63361-2
+ Text printed in the United States on recycled paper at Courier Westford in Westford, Massachusetts.
+ 37th Printing       March 2009
+       To Karin
+        —E.G.
+
+       To Sylvie
+        —R.H.
+
+       To Faith
+        -R.J.
+
+To Dru Ann and Matthew
+     Joshua 24:15b
+        —J.v.
+ Praise for Design Patterns: Elements of Reusable
+             Object-Oriented Software
+
+"This is one of the best written and wonderfully insightful books that I have read in a great long while...this
+book establishes the legitimacy of patterns in the best way: not by argument but by example."
+         — Stan Lippman, C++ Report
+
+"...this new book by Gamma, Helm, Johnson, and Vlissides promises to have an important and lasting
+impact on the discipline of software design. Because Design Patterns bills itself as being concerned with
+object-oriented software alone, I fear that software developers outside the object community may ignore it.
+This would be a shame. This book has something for everyone who designs software. All software design-
+ers use patterns; understanding better the reusable abstractions of our work can only make us better at it."
+          — Tom DeMarco, IEEE Software
+
+"Overall, I think this book represents an extremely valuable and unique contribution to the field because
+it captures a wealth of object-oriented design experience in a compact and reusable form. This book is
+certainly one that I shall turn to often in search of powerful object-oriented design ideas; after all, that's
+what reuse is all about, isn't it?"
+          — Sanjiv Gossain, Journal of Object-Oriented Programming
+
+"This much-anticipated book lives up to its full year of advance buzz. The metaphor is of an architect's
+pattern book filled with time-tested, usable designs. The authors have chosen 23 patterns from decades of
+object-oriented experience. The brilliance of the book lies in the discipline represented by that number.
+Give a copy of Design Patterns to every good programmer you know who wants to be better."
+         — Larry O'Brien, Software Development
+
+"The simple fact of the matter is that patterns have the potential to permanently alter the software
+engineering field, catapulting it into the realm of true elegant design. Of the books to date on this subject,
+Design Patterns is far and away the best. It is a book to be read, studied, internalized, and loved. The book
+will forever change the way you view software."
+         — Steve Bilow, Journal of Object-Oriented Programming
+
+"Design Patterns is a powerful book. After a modest investment of time with it, most C++ programmers
+will be able to start applying its "patterns" to produce better software. This book delivers intellectual
+leverage: concrete tools that help us think and express ourselves more effectively. It may fundamentally
+change the way you think about programming.
+         — Tom Cargill, C++ Report
+Contents
+
+Preface                                                   xi
+
+Foreword                                                 xiii
+
+Guide to Readers                                          xv
+
+1 Introduction                                             1
+   1.1 What Is a Design Pattern?                           2
+   1.2 Design Patterns in Smalltalk MVC                    4
+   1.3 Describing Design Patterns                          6
+   1.4 The Catalog of Design Patterns                      8
+   1.5 Organizing the Catalog                              9
+   1.6 How Design Patterns Solve Design Problems          11
+   1.7 How to Select a Design Pattern                     28
+   1.8 How to Use a Design Pattern                        29
+
+2 A Case Study: Designing a Document Editor               33
+   2.1 Design Problems                                    33
+   2.2 Document Structure                                 35
+   2.3 Formatting                                         40
+   2.4 Embellishing the User Interface .                  43
+   2.5 Supporting Multiple Look-and-Feel Standards        47
+   2.6 Supporting Multiple Window Systems                 51
+   2.7 User Operations                               i    58
+   2.8 Spelling Checking and Hyphenation                  64
+
+                                        vii
+viii        CONTENTS
+
+       2.9 Summary                         76
+
+
+Design Pattern Catalog                     79
+
+3 Creational Patterns                       81
+       Abstract Factory                    87
+       Builder                             97
+       Factory Method                      107
+       Prototype                           117
+       Singleton                           127
+
+       Discussion of Creational Patterns   135
+
+4 Structural Patterns                      137
+       Adapter                             139
+       Bridge                              151
+       Composite                           163
+       Decorator                           175
+       Facade                              185
+       Flyweight                           195
+       Proxy                               207
+
+       Discussion of Structural Patterns   219
+
+5 Behavioral Patterns                      221
+       Chain of Responsibility             223
+       Command                             233
+       Interpreter                         243
+       Iterator                            257
+       Mediator                            273
+       Memento                             283
+       Observer                            293
+       State                               305
+       Strategy                            315
+                                            CONTENTS    ix
+
+  Template Method                                      325
+  Visitor                                              331
+
+  Discussion of Behavioral Patterns                    345
+
+6 Conclusion                                           351
+  6.1 What to Expect from Design Patterns              351
+  6.2 A Brief History                                  355
+  6.3 The Pattern Community                            356
+  6.4 An Invitation                                    358
+  6.5 A Parting Thought                                358
+
+A Glossary                                             359
+
+B Guide to Notation                                    363
+  B.I Class Diagram                                    363
+  B.2 Object Diagram                                   364
+  B.3 Interaction Diagram                              366
+
+C Foundation Classes                                   369
+  C.1 List                                             369
+  C.2 Iterator                                         372
+  C.3 Listlterator                                     372
+  C.4 Point                                            373
+  C.5 Rect                                             374
+
+Bibliography                                           375
+
+Index                                                  383
+This page intentionally left blank
+Preface
+
+This book isn't an introduction to object-oriented technology or design. Many books
+already do a good job of that. This book assumes you are reasonably proficient in at least
+one object-oriented programming language, and you should have some experience in
+object-oriented design as well. You definitely shouldn't have to rush to the nearest
+dictionary the moment we mention "types" and "polymorphism," or "interface" as
+opposed to "implementation" inheritance.
+On the other hand, this isn't an advanced technical treatise either. It's a book of design
+patterns that describes simple and elegant solutions to specific problems in object-
+oriented software design. Design patterns capture solutions that have developed and
+evolved over time. Hence they aren't the designs people tend to generate initially. They
+reflect untold redesign and receding as developers have struggled for greater reuse
+and flexibility in their software. Design patterns capture these solutions in a succinct
+and easily applied form.
+The design patterns require neither unusual language features nor amazing program-
+ming tricks with which to astound your friends and managers. All can be implemented
+in standard object-oriented languages, though they might take a little more work than
+ad hoc solutions. But the extra effort invariably pays dividends in increased flexibility
+and reusability.
+Once you understand the design patterns and have had an "Aha!" (and not just a
+"Huh?") experience with them, you won't ever think about object-oriented design in
+the same way. You'll have insights that can make your own designs more flexible,
+modular, reusable, and understandable—which is why you're interested in object-
+oriented technology in the first place, right?
+A word of warning and encouragement: Don't worry if you don't understand this
+book completely on the first reading. We didn't understand it all on the first writing!
+Remember that this isn't a book to read once and put on a shelf. We hope you'll find
+yourself referring to it again and again for design insights and for inspiration.
+This book has had a long gestation. It has seen four countries, three of its authors'
+marriages, and the birth of two (unrelated) offspring. Many people have had a part
+in its development. Special thanks are due Bruce Anderson, Kent Beck, and Andre
+Weinand for their inspiration and advice. We also thank those who reviewed drafts
+
+                                            XI
+xii     PREFACE
+
+of the manuscript: Roger Bielefeld, Grady Booch, Tom Cargill, Marshall Cline, Ralph
+Hyre, Brian Kernighan, Thomas Laliberty, Mark Lorenz, Arthur Riel, Doug Schmidt,
+Clovis Tondo, Steve Vinoski, and Rebecca Wirfs-Brock. We are also grateful to the
+team at Addison-Wesley for their help and patience: Kate Habib, Tiffany Moore, Lisa
+Raffaele, Pradeepa Siva, and John Wait. Special thanks to Carl Kessler, Danny Sabbah,
+and Mark Wegman at IBM Research for their unflagging support of this work.
+Last but certainly not least, we thank everyone on the Internet and points beyond who
+commented on versions of the patterns, offered encouraging words, and told us that
+what we were doing was worthwhile. These people include but are not limited to
+Jon Avotins, Steve Berczuk, Julian Berdych, Matthias Bohlen, John Brant, Allan Clarke,
+Paul Chisholm, Jens Coldewey, Dave Collins, Jim Coplien, Don Dwiggins, Gabriele Elia,
+Doug Felt, Brian Foote, Denis Fortin, Ward Harold, Hermann Hueni, Nayeem Islam,
+Bikramjit Kalra, Paul Keefer, Thomas Kofler, Doug Lea, Dan LaLiberte, James Long,
+Ann Louise Luu, Pundi Madhavan, Brian Marick, Robert Martin, Dave McComb, Carl
+McConnell, Christine Mingins, Hanspeter Mossenbock, Eric Newton, Marianne Ozkan,
+Roxsan Payette, Larry Podmolik, George Radin, Sita Ramakrishnan, Russ Ramirez,
+Alexander Ran, Dirk Riehle, Bryan Rosenburg, Aamod Sane, Duri Schmidt, Robert
+Seidl, Xin Shu, and Bill Walker.
+We don't consider this collection of design patterns complete and static; it's more a
+recording of our current thoughts on design. We welcome comments on it, whether
+criticisms of our examples, references and known uses we've missed, or design pat-
+terns we should have included. You can write us care of Addison-Wesley, or send
+electronic mail to design-patterns@cs.uiuc. edu. You can also obtain softcopy
+for the code in the Sample Code sections by sending the message "send design pattern
+source" to design-patterns-sourceics. uiuc. edu. And now there's a Web page
+at http://st-www.cs.uiuc.edu/users/patterns/DPBook/DPBook.html for
+late-breaking information and updates.
+
+
+Mountain View, California                                                       E.G.
+Montreal, Quebec                                                                R.H.
+Urbana, Illinois                                                                 R.J.
+Hawthorne, New York                                                              J.V.
+
+August 1994
+Foreword
+
+All well-structured object-oriented architectures are full of patterns. Indeed, one of the
+ways that I measure the quality of an object-oriented system is to judge whether or
+not its developers have paid careful attention to the common collaborations among its
+objects. Focusing on such mechanisms during a system's development can yield an
+architecture that is smaller, simpler, and far more understandable than if these patterns
+are ignored.
+The importance of patterns in crafting complex systems has been long recognized in
+other disciplines. In particular, Christopher Alexander and his colleagues were perhaps
+the first to propose the idea of using a pattern language to architect buildings and cities.
+His ideas and the contributions of others have now taken root in the object-oriented
+software community. In short, the concept of the design pattern in software provides a
+key to helping developers leverage the expertise of other skilled architects.
+In this book, Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides introduce
+the principles of design patterns and then offer a catalog of such patterns. Thus, this
+book makes two important contributions. First, it shows the role that patterns can play
+in architecting complex systems. Second, it provides a very pragmatic reference to a set
+of well-engineered patterns that the practicing developer can apply to crafting his or
+her own specific applications.
+I'm honored to have had the opportunity to work directly with some of the authors of
+this book in architectural design efforts. I have learned much from them, and I suspect
+that in reading this book, you will also.
+
+                                                                             Grady Booch
+                                          Chief Scientist, Rational Software Corporation
+
+
+
+
+                                            xm
+This page intentionally left blank
+Guide to Readers
+
+This book has two main parts. The first part (Chapters 1 and 2) describes what design
+patterns are and how they help you design object-oriented software. It includes a design
+case study that demonstrates how design patterns apply in practice. The second part
+of the book (Chapters 3,4, and 5) is a catalog of the actual design patterns.
+The catalog makes up the majority of the book. Its chapters divide the design patterns
+into three types: creational, structural, and behavioral. You can use the catalog hi several
+ways. You can read the catalog from start to finish, or you can just browse from pattern
+to pattern. Another approach is to study one of the chapters. That will help you see
+how closely related patterns distinguish themselves.
+You can use the references between the patterns as a logical route through the catalog.
+This approach will give you insight into how patterns relate to each other, how they can
+be combined with other patterns, and which patterns work well together. Figure 1.1
+(page 12) depicts these references graphically.
+Yet another way to read the catalog is to use a more problem-directed approach. Skip
+to Section 1.6 (page 24) to read about some common problems hi designing reusable
+object-oriented software; then read the patterns that address these problems. Some
+people read the catalog through first and then use a problem-directed approach to
+apply the patterns to their projects.
+If you aren't an experienced object-oriented designer, then start with the simplest and
+most common patterns:
+            • Abstract Factory (page 87)           • Factory Method (107)
+            • Adapter (139)                        • Observer (293)
+            • Composite (163)                      • Strategy (315)
+            • Decorator (175)                      • Template Method (325)
+It's hard to find an object-oriented system that doesn't use at least a couple of these
+patterns, and large systems use nearly all of them. This subset will help you understand
+design patterns in particular and good object-oriented design in general.
+
+
+
+                                            xv
+This page intentionally left blank
+Chapter 1
+
+Introduction
+
+Designing object-oriented software is hard, and designing reusable object-oriented soft-
+ware is even harder. You must find pertinent objects, factor them into classes at the
+right granularity, define class interfaces and inheritance hierarchies, and establish key
+relationships among them. Your design should be specific to the problem at hand but
+also general enough to address future problems and requirements. You also want to
+avoid redesign, or at least minimize it. Experienced object-oriented designers will tell
+you that a reusable and flexible design is difficult if not impossible to get "right" the first
+time. Before a design is finished, they usually try to reuse it several times, modifying it
+each time.
+Yet experienced object-oriented designers do make good designs. Meanwhile new
+designers are overwhelmed by the options available and tend to fall back on non-
+object-oriented techniques they've used before. It takes a long time for novices to learn
+what good object-oriented design is all about. Experienced designers evidently know
+something inexperienced ones don't. What is it?
+One thing expert designers know not to do is solve every problem from first principles.
+Rather, they reuse solutions that have worked for them in the past. When they find a
+good solution, they use it again and again. Such experience is part of what makes them
+experts. Consequently, you'll find recurring patterns of classes and communicating
+objects in many object-oriented systems. These patterns solve specific design problems
+and make object-oriented designs more flexible, elegant, and ultimately reusable. They
+help designers reuse successful designs by basing new designs on prior experience.
+A designer who is familiar with such patterns can apply them immediately to design
+problems without having to rediscover them.
+An analogy will help illustrate the point. Novelists and playwrights rarely design
+their plots from scratch. Instead, they follow patterns like "Tragically Flawed Hero"
+(Macbeth, Hamlet, etc.) or "The Romantic Novel" (countless romance novels). In the
+same way, object-oriented designers follow patterns like "represent states with objects"
+
+
+                                               1
+2     INTRODUCTION                                                           CHAPTER 1
+
+and "decorate objects so you can easily add/remove features." Once you know the
+pattern, a lot of design decisions follow automatically.
+We all know the value of design experience. How many times have you had design deja-
+vu—that feeling that you've solved a problem before but not knowing exactly where or
+how? If you could remember the details of the previous problem and how you solved
+it, then you could reuse the experience instead of rediscovering it. However, we don't
+do a good job of recording experience in software design for others to use.
+The purpose of this book is to record experience in designing object-oriented software as
+design patterns. Each design pattern systematically names, explains, and evaluates an
+important and recurring design in object-oriented systems. Our goal is to capture design
+experience in a form that people can use effectively. To this end we have documented
+some of the most important design patterns and present them as a catalog.
+Design patterns make it easier to reuse successful designs and architectures. Expressing
+proven techniques as design patterns makes them more accessible to developers of
+new systems. Design patterns help you choose design alternatives that make a system
+reusable and avoid alternatives that compromise reusability. Design patterns can even
+improve the documentation and maintenance of existing systems by furnishing an
+explicit specification of class and object interactions and their underlying intent. Put
+simply, design patterns help a designer get a design "right" faster.
+None of the design patterns in this book describes new or unproven designs. We have
+included only designs that have been applied more than once in different systems. Most
+of these designs have never been documented before. They are either part of the folklore
+of the object-oriented community or are elements of some successful object-oriented
+systems—neither of which is easy for novice designers to learn from. So although these
+designs aren't new, we capture them in a new and accessible way: as a catalog of design
+patterns having a consistent format.
+Despite the book's size, the design patterns in it capture only a fraction of what an expert
+might know. It doesn't have any patterns dealing with concurrency or distributed pro-
+gramming or real-time programming. It doesn't have any application domain-specific
+patterns. It doesn't tell you how to build user interfaces, how to write device drivers,
+or how to use an object-oriented database. Each of these areas has its own patterns, and
+it would be worthwhile for someone to catalog those too.
+
+
+1.1 What Is a Design Pattern?
+Christopher Alexander says, "Each pattern describes a problem which occurs over and
+over again in our environment, and then describes the core of the solution to that
+problem, in such a way that you can use this solution a million times over, without ever
+doing it the same way twice" [AIS+77, page x}. Even though Alexander was talking
+about patterns in buildings and towns, what he says is true about object-oriented design
+patterns. Our solutions are expressed in terms of objects and interfaces instead of walls
+SECTION 1.1                                     WHAT IS A DESIGN PATTERN?                3
+
+and doors, but at the core of both kinds of patterns is a solution to a problem in a
+context.
+In general, a pattern has four essential elements:
+
+   1. The pattern name is a handle we can use to describe a design problem, its so-
+      lutions, and consequences in a word or two. Naming a pattern immediately
+      increases our design vocabulary. It lets us design at a higher level of abstraction.
+      Having a vocabulary for patterns lets us talk about them with our colleagues,
+      in our documentation, and even to ourselves. It makes it easier to think about
+      designs and to communicate them and their trade-offs to others. Finding good
+      names has been one of the hardest parts of developing our catalog.
+   2. The problem describes when to apply the pattern. It explains the problem and its
+      context. It might describe specific design problems such as how to represent algo-
+      rithms as objects. It might describe class or object structures that are symptomatic
+      of an inflexible design. Sometimes the problem will include a list of conditions
+      that must be met before it makes sense to apply the pattern.
+   3. The solution describes the elements that make up the design, their relationships,
+      responsibilities, and collaborations. The solution doesn't describe a particular
+      concrete design or implementation, because a pattern is like a template that can
+      be applied in many different situations. Instead, the pattern provides an abstract
+      description of a design problem and how a general arrangement of elements
+      (classes and objects in our case) solves it.
+   4. The consequences are the results and trade-offs of applying the pattern. Though
+      consequences are often unvoiced when we describe design decisions, they are
+      critical for evaluating design alternatives and for understanding the costs and
+      benefits of applying the pattern.
+      The consequences for software often concern space and time trade-offs. They
+      may address language and implementation issues as well. Since reuse is often a
+      factor in object-oriented design, the consequences of a pattern include its impact
+      on a system's flexibility, extensibility, or portability. Listing these consequences
+      explicitly helps you understand and evaluate them.
+
+Point of view affects one's interpretation of what is and isn't a pattern. One person's
+pattern can be another person's primitive building block. For this book we have concen-
+trated on patterns at a certain level of abstraction. Design patterns are not about designs
+such as linked lists and hash tables that can be encoded in classes and reused as is. Nor
+are they complex, domain-specific designs for an entire application or subsystem. The
+design patterns in this book are descriptions of communicating objects and classes that are
+customized to solve a general design problem in a particular context.
+A design pattern names, abstracts, and identifies the key aspects of a common design
+structure that make it useful for creating a reusable object-oriented design. The design
+pattern identifies the participating classes and instances, their roles and collaborations,
+4     INTRODUCTION                                                         CHAPTER 1
+
+and the distribution of responsibilities. Each design pattern focuses on a particular
+object-oriented design problem or issue. It describes when it applies, whether it can be
+applied in view of other design constraints, and the consequences and trade-offs of its
+use. Since we must eventually implement our designs, a design pattern also provides
+sample C++ and (sometimes) Smalltalk code to illustrate an implementation.
+Although design patterns describe object-oriented designs, they are based on practical
+solutions that have been implemented in mainstream object-oriented programming
+languages like Smalltalk and C++ rather than procedural languages (Pascal, C, Ada) or
+more dynamic object-oriented languages (CLOS, Dylan, Self). We chose Smalltalk and
+C++ for pragmatic reasons: Our day-to-day experience has been in these languages,
+and they are increasingly popular.
+The choice of programming language is important because it influences one's point
+of view. Our patterns assume Smalltalk/C++-level language features, and that choice
+determines what can and cannot be implemented easily. If we assumed procedural
+languages, we might have included design patterns called "Inheritance," "Encapsu-
+lation," and "Polymorphism." Similarly, some of our patterns are supported directly
+by the less common object-oriented languages. CLOS has multi-methods, for example,
+which lessen the need for a pattern such as Visitor (page 331). In fact, there are enough
+differences between Smalltalk and C++ to mean that some patterns can be expressed
+more easily in one language than the other. (See Iterator (257) for an example.)
+
+
+1.2 Design Patterns in Smalltalk MVC
+The Model/View/Controller (MVC) triad of classes [KP88] is used to build user inter-
+faces in Smalltalk-80. Looking at the design patterns inside MVC should help you see
+what we mean by the term "pattern."
+MVC consists of three kinds of objects. The Model is the application object, the View is
+its screen presentation, and the Controller defines the way the user interface reacts to
+user input. Before MVC, user interface designs tended to lump these objects together.
+MVC decouples them to increase flexibility and reuse.
+MVC decouples views and models by establishing a subscribe/notify protocol between
+them. A view must ensure that its appearance reflects the state of the model. Whenever
+the model's data changes, the model notifies views that depend on it. In response, each
+view gets an opportunity to update itself. This approach lets you attach multiple views
+to a model to provide different presentations. You can also create new views for a model
+without rewriting it.
+The following diagram shows a model and three views. (We've left out the controllers
+for simplicity.) The model contains some data values, and the views defining a spread-
+sheet, histogram, and pie chart display these data in various ways. The model commu-
+nicates with its views when its values change, and the views communicate with the
+model to access these values.
+SECTION 1.2                         DESIGN PATTERNS IN SMALLTALK MVC                    5
+
+
+
+
+                                         model
+
+
+Taken at face value, this example reflects a design that decouples views from models. But
+the design is applicable to a more general problem: decoupling objects so that changes
+to one can affect any number of others without requiring the changed object to know
+details of the others. This more general design is described by the Observer (page 293)
+design pattern.
+Another feature of MVC is that views can be nested. For example, a control panel of
+buttons might be implemented as a complex view containing nested button views. The
+user interface for an object inspector can consist of nested views that may be reused in
+a debugger. MVC supports nested views with the CompositeView class, a subclass of
+View. CompositeView objects act just like View objects; a composite view can be used
+wherever a view can be used, but it also contains and manages nested views.
+Again, we could think of this as a design that lets us treat a composite view just like
+we treat one of its components. But the design is applicable to a more general problem,
+which occurs whenever we want to group objects and treat the group like an individual
+object. This more general design is described by the Composite (163) design pattern. It
+lets you create a class hierarchy in which some subclasses define primitive objects (e.g.,
+Button) and other classes define composite objects (CompositeView) that assemble the
+primitives into more complex objects.
+MVC also lets you change the way a view responds to user input without changing its
+visual presentation. You might want to change the way it responds to the keyboard, for
+example, or have it use a pop-up menu instead of command keys. MVC encapsulates
+the response mechanism in a Controller object. There is a class hierarchy of controllers,
+making it easy to create a new controller as a variation on an existing one.
+

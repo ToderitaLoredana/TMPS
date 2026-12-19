@@ -1,1 +1,1 @@
-"""Quiz Trainer - TMPS Laboratory 1 (SOLID principles)."""
+"""Quiz Trainer - TMPS laboratories for SOLID and design patterns."""

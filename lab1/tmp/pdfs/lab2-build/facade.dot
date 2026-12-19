@@ -1,0 +1,16 @@
+digraph Facade {
+  graph [rankdir=TB, bgcolor="transparent", nodesep=0.3, ranksep=0.55];
+  node [shape=record, fontname="Helvetica", fontsize=11, color="#263238"];
+  edge [fontname="Helvetica", fontsize=10, color="#455A64"];
+  client [label="Client", shape=box, style="rounded,filled", fillcolor="#F5F5F5"];
+  facade [label="{QuizApplicationFacade|+ run_quiz(role) : QuizResult}", style="rounded,filled", fillcolor="#E0F7FA"];
+  factory [label="{QuestionBankCreator|+ create_bank()}", style="rounded,filled", fillcolor="#FFF3E0"];
+  transform [label="{QuestionBankTransformation|+ apply(bank)}", style="rounded,filled", fillcolor="#FFF3E0"];
+  builder [label="{QuizSessionBuilder|+ build() : QuizSession}", style="rounded,filled", fillcolor="#FFF3E0"];
+  proxy [label="{AuthorizedQuizProxy|+ run() : QuizResult}", style="rounded,filled", fillcolor="#F3E5F5"];
+  client -> facade [label="one entry point"];
+  facade -> factory [label="creates base bank"];
+  facade -> transform [label="composes decorators"];
+  facade -> builder [label="assembles session"];
+  facade -> proxy [label="protects execution"];
+}

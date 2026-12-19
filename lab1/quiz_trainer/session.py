@@ -1,15 +1,27 @@
 """The high-level orchestrator of a quiz run."""
-
+# Contains QuizSession, which coordinates the complete quiz.    
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from .answer_sources import AnswerSource
-from .models import Answer, QuizResult
+from .attempt import QuizAttempt
+from .models import QuizResult
+from .observers import QuizObserver
 from .presentation import QuizView, ResultPresenter
 from .question_banks import QuestionBank
 from .scoring import ScoringStrategy
 
+# implementation of the Proxy pattern, which allows us to control access to a QuizSession without modifying it.
+class QuizRunner(ABC):
+    """Subject interface shared by real quiz sessions and their proxies."""
 
-class QuizSession:
+    @abstractmethod
+    def run(self) -> QuizResult:
+        """Execute a quiz and return its result."""
+
+
+class QuizSession(QuizRunner):
     """Runs one quiz from the first question to the rendered result.
 
     Every collaborator is received as an abstraction, so this class contains
@@ -24,30 +36,27 @@ class QuizSession:
         answer_source: AnswerSource,
         view: QuizView,
         presenter: ResultPresenter,
+        observers: tuple[QuizObserver, ...] = (),
     ) -> None:
         self._bank = bank
         self._scoring = scoring
         self._answer_source = answer_source
         self._view = view
         self._presenter = presenter
+        self._observers = observers
 
     def run(self) -> QuizResult:
         questions = self._bank.get_questions()
         total = len(questions)
-        answers: list[Answer] = []
+        attempt = QuizAttempt(self._scoring, self._observers)
+        attempt.start(total)
 
         for number, question in enumerate(questions, start=1):
             self._view.show_question(question, number, total)
             selected_index = self._answer_source.read_answer(question)
-            answer = Answer(
-                question=question,
-                selected_index=selected_index,
-                points_awarded=self._scoring.score(question, selected_index),
-                max_points=self._scoring.max_points(question),
-            )
-            answers.append(answer)
+            answer = attempt.submit(question, selected_index, number)
             self._view.show_feedback(answer)
 
-        result = QuizResult(tuple(answers))
+        result = attempt.complete()
         self._presenter.present(result)
         return result

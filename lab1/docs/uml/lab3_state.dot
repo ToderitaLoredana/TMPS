@@ -1,0 +1,16 @@
+digraph State {
+  graph [rankdir=TB, bgcolor="transparent", nodesep=0.35, ranksep=0.5];
+  node [shape=record, fontname="Arial", fontsize=10.5, color="#91A8C0", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9.5, color="#27678E"];
+  context [label="{QuizAttempt\n(Context)|- state : QuizState\l- answers : list[Answer]\l|+ start(total)\l+ submit(question, choice, number)\l+ complete() : QuizResult\l}", style="rounded,filled", fillcolor="#E5F2FA"];
+  state [label="{QuizState\n(State)|+ start(context, total)\l+ submit(context, question, choice, number)\l+ complete(context)\l}", style="rounded,filled", fillcolor="#EEF4F9"];
+  ready [label="{ReadyState|+ start(...)\l+ submit(...)\l+ complete(...)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  running [label="{RunningState|+ start(...)\l+ submit(...) : Answer\l+ complete(...) : QuizResult\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  completed [label="{CompletedState|+ start(...)\l+ submit(...)\l+ complete(...)\l}", style="rounded,filled", fillcolor="#F8FAFC"];
+  context -> state [dir=both, arrowtail=odiamond, arrowhead=none, label="current state"];
+  ready -> state [arrowhead=empty, label="implements"];
+  running -> state [arrowhead=empty, label="implements"];
+  completed -> state [arrowhead=empty, label="implements"];
+  ready -> running [label="start"];
+  running -> completed [label="complete"];
+}

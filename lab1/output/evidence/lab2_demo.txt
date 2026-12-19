@@ -1,0 +1,47 @@
+
+##########################################################
+# Structural Design Patterns - integrated demonstration
+##########################################################
+Execution path: Facade -> Proxy -> Decorator -> QuizSession
+
+Q1/4 [hard] What does Abstract Factory create?
+    a) Only one global instance
+    b) A copy of one prototype
+    c) Families of related objects
+    d) Objects through sequential steps
+  -> correct (+3.0)
+
+Q2/4 [easy] What does Builder construct step by step?
+    a) Builder
+    b) Prototype
+    c) Factory Method
+    d) Singleton
+  -> correct (+1.0)
+
+Q3/4 [hard] When is Object Pooling useful?
+    a) When reusable objects are expensive to create
+    b) When every object must be unique
+    c) When subclasses choose one product
+    d) When an immutable object must be copied
+  -> correct (+3.0)
+
+Q4/4 [medium] What is the main purpose of Singleton?
+    a) Create related object families
+    b) Guarantee one shared instance
+    c) Clone an existing object
+    d) Reuse expensive temporary objects
+  -> correct (+2.0)
+
+==========================================================
+RESULT
+----------------------------------------------------------
+#   Difficulty  Outcome     Points
+----------------------------------------------------------
+1   hard        correct   +3.0/3.0
+2   easy        correct   +1.0/1.0
+3   hard        correct   +3.0/3.0
+4   medium      correct   +2.0/2.0
+----------------------------------------------------------
+Correct answers: 4/4    Points: 9.0/9.0    Score: 100.0%
+Verdict: PASS
+==========================================================

@@ -4,6 +4,7 @@ An answer source is the only place that knows where an answer comes from.
 Because QuizSession depends on this abstraction it never calls input(), which
 is what makes the quiz runnable both interactively and from a script.
 """
+# controls where answers come from 
 
 from __future__ import annotations
 

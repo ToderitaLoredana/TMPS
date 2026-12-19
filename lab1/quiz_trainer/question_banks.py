@@ -3,7 +3,7 @@
 A bank decides *which* questions are asked and in *what order*. Nothing here
 knows how answers are read, scored or displayed.
 """
-
+# Controls which questions are used and their order.
 from __future__ import annotations
 
 import random
@@ -33,7 +33,18 @@ class InMemoryQuestionBank(QuestionBank):
         return self._questions
 
 
-class ShuffledQuestionBank(QuestionBank):
+# implemtentation of the Decorator pattern, which allows us to extend the behavior of a QuestionBank without modifying it.
+class QuestionBankDecorator(QuestionBank, ABC):
+    """Base Decorator that forwards requests to a wrapped question bank."""
+
+    def __init__(self, source: QuestionBank) -> None:
+        self._source = source
+
+    def get_questions(self) -> tuple[Question, ...]:
+        return self._source.get_questions()
+
+
+class ShuffledQuestionBank(QuestionBankDecorator):
     """Shuffles another bank and optionally keeps only ``size`` questions.
 
     This class both implements and consumes QuestionBank, so it extends any
@@ -51,7 +62,7 @@ class ShuffledQuestionBank(QuestionBank):
             raise ValueError("size must be at least 1")
         if rng is not None and seed is not None:
             raise ValueError("pass either rng or seed, not both")
-        self._source = source
+        super().__init__(source)
         self._size = size
         self._rng = rng if rng is not None else random.Random(seed)
 
@@ -61,6 +72,19 @@ class ShuffledQuestionBank(QuestionBank):
         if self._size is not None:
             available = available[: self._size]
         return tuple(available)
+
+
+class LimitedQuestionBank(QuestionBankDecorator):
+    """Concrete Decorator that keeps at most ``limit`` source questions."""
+
+    def __init__(self, source: QuestionBank, limit: int) -> None:
+        if limit < 1:
+            raise ValueError("limit must be at least 1")
+        super().__init__(source)
+        self._limit = limit
+
+    def get_questions(self) -> tuple[Question, ...]:
+        return super().get_questions()[: self._limit]
 
 
 # Backward-compatible name used by the first version of the laboratory.

@@ -3,7 +3,7 @@
 This module holds data only. It returns plain Question objects, leaving the
 choice of question bank to the composition root.
 """
-
+# Contains the eight actual SOLID questions.
 from __future__ import annotations
 
 from .models import Difficulty, Question
@@ -113,6 +113,73 @@ def solid_questions() -> tuple[Question, ...]:
                 "Single Responsibility Principle",
             ),
             correct_index=2,
+            difficulty=Difficulty.HARD,
+        ),
+    )
+
+
+def creational_questions() -> tuple[Question, ...]:
+    """Return the Lab 1 question set, created from reusable prototypes."""
+    pattern_options = ("Builder", "Prototype", "Factory Method", "Singleton")
+    definition_prototype = Question(
+        id=0,
+        text="Creational pattern question",
+        options=pattern_options,
+        correct_index=0,
+        difficulty=Difficulty.EASY,
+    )
+
+    return (
+        definition_prototype.clone(
+            id=101,
+            text="What does Builder construct step by step?",
+            correct_index=0,
+        ),
+        definition_prototype.clone(
+            id=102,
+            text="Which pattern creates objects by cloning a Prototype?",
+            correct_index=1,
+        ),
+        definition_prototype.clone(
+            id=103,
+            text="Which pattern lets subclasses override a Factory Method?",
+            correct_index=2,
+            difficulty=Difficulty.MEDIUM,
+        ),
+        definition_prototype.clone(
+            id=104,
+            text="What is the main purpose of Singleton?",
+            options=(
+                "Create related object families",
+                "Guarantee one shared instance",
+                "Clone an existing object",
+                "Reuse expensive temporary objects",
+            ),
+            correct_index=1,
+            difficulty=Difficulty.MEDIUM,
+        ),
+        definition_prototype.clone(
+            id=105,
+            text="What does Abstract Factory create?",
+            options=(
+                "Only one global instance",
+                "A copy of one prototype",
+                "Families of related objects",
+                "Objects through sequential steps",
+            ),
+            correct_index=2,
+            difficulty=Difficulty.HARD,
+        ),
+        definition_prototype.clone(
+            id=106,
+            text="When is Object Pooling useful?",
+            options=(
+                "When reusable objects are expensive to create",
+                "When every object must be unique",
+                "When subclasses choose one product",
+                "When an immutable object must be copied",
+            ),
+            correct_index=0,
             difficulty=Difficulty.HARD,
         ),
     )

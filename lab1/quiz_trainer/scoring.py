@@ -4,14 +4,14 @@ A strategy owns both halves of a scoring scheme: the points an answer earns
 and the maximum those points are measured against. Keeping the maximum here
 prevents scoring rules from leaking into the session or the presenters.
 """
-
+# contains the different scoring rules 
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
 from .models import Difficulty, Question
 
-
+# strategy pattern implementation, which allows us to define a family of scoring algorithms and make them interchangeable.
 class ScoringStrategy(ABC):
     """Abstraction every scoring scheme implements."""
 

@@ -1,0 +1,15 @@
+digraph Proxy {
+  graph [rankdir=LR, bgcolor="transparent", nodesep=0.34, ranksep=0.48];
+  node [shape=record, fontname="Arial", fontsize=11, color="#91A8C0", penwidth=1.2];
+  edge [fontname="Arial", fontsize=10, color="#27678E"];
+  runner [label="{QuizRunner|+ run() : QuizResult}", style="rounded,filled", fillcolor="#EEF4F9"];
+  session [label="{QuizSession|+ run() : QuizResult}", style="rounded,filled", fillcolor="#F8FAFC"];
+  proxy [label="{AuthorizedQuizProxy|- subject : QuizRunner\l- policy : AccessPolicy\l- role : str\l|+ run() : QuizResult}", style="rounded,filled", fillcolor="#EEF4F9"];
+  policy [label="{AccessPolicy|+ allows(role) : bool}", style="rounded,filled", fillcolor="#EEF4F9"];
+  role [label="{RoleAccessPolicy|+ allows(role) : bool}", style="rounded,filled", fillcolor="#F8FAFC"];
+  session -> runner [arrowhead=empty, label="implements"];
+  proxy -> runner [arrowhead=empty, label="implements"];
+  proxy -> session [dir=both, arrowtail=odiamond, arrowhead=none, label="delegates"];
+  proxy -> policy [label="checks"];
+  role -> policy [arrowhead=empty, label="implements"];
+}

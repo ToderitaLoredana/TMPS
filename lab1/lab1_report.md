@@ -1,32 +1,31 @@
 <div align="center">
 
-**MINISTRY OF EDUCATION, CULTURE AND RESEARCH OF THE**  
-**REPUBLIC OF MOLDOVA**
+##### MINISTRY OF EDUCATION, CULTURE AND RESEARCH OF THE REPUBLIC OF MOLDOVA
 
 **Technical University of Moldova**  
 **Faculty of Computers, Informatics and Microelectronics**  
-**Department of Software and Automation Engineering**
 
-<br><br>
 
-# Tacu Loredana
+<br>
 
-## FAF-242
+ Tacu Loredana
 
-<br><br>
+ FAF-242
 
-# REPORT
+<br>
 
-## Laboratory Work No.0
+ REPORT
 
-### SOLID Principles
+### Laboratory Work No.0
+
+#### SOLID Principles
 
 **Project: Quiz Trainer**
 
 <br><br>
 
-Checked by:  
-Istrati Daniel, PhD  
+#### Checked by:
+##### Istrati Daniel, PhD
 Department of Software and Automation Engineering,  
 Faculty of Computers, Informatics and Microelectronics
 
@@ -94,12 +93,8 @@ lab1/
 |   |-- presentation.py
 |   |-- session.py
 |   `-- sample_data.py
-|-- tests/
-|   |-- test_models_and_scoring.py
-|   |-- test_banks_input_and_session.py
-|   `-- test_public_api_and_cli.py
 |-- README.md
-`-- sample_output.txt
+`-- lab1_report.md
 ```
 
 The main responsibilities are distributed as follows:
@@ -251,34 +246,23 @@ Scenario 3 also replaces the question bank and presenter:
 
 These results show that each extension changes only the appropriate collaborator while the `QuizSession` algorithm remains unchanged.
 
-# 6 Testing and Verification
+# 6 Manual Verification
 
-The project includes unit and integration tests for:
+The project can be verified directly through its two execution modes.
 
-- question validation;
-- simple, negative, and difficulty-weighted scoring;
-- quiz result calculations;
-- fixed and shuffled question banks;
-- console and scripted answer sources;
-- session orchestration;
-- result presentation; and
-- interactive and demonstration command-line modes.
-
-The test suite is executed with:
+Interactive mode starts a five-question quiz and accepts answers from the keyboard:
 
 ```bash
-python3 -m unittest discover -v
+python3 main.py
 ```
 
-Verification result:
+Demonstration mode runs three predefined scenarios that show different question banks, scoring strategies, answer sources, and presenters:
 
-```text
-Ran 21 tests
-
-OK
+```bash
+python3 main.py demo
 ```
 
-The demonstration output produced by `python3 main.py demo` was also compared with `sample_output.txt`; the outputs matched exactly.
+The demonstrations make it possible to check the application behavior and compare the results produced by interchangeable implementations.
 
 # 7 Conclusion and Critical Analysis
 
@@ -289,14 +273,12 @@ The demonstration output produced by `python3 main.py demo` was also compared wi
 - Demonstrated the Single Responsibility, Open/Closed, and Dependency Inversion principles.
 - Added multiple interchangeable implementations for scoring, question selection, input, and result presentation.
 - Created reproducible demonstration scenarios.
-- Added and executed 21 automated tests successfully.
 
 ## Critical Analysis
 
-- **Separation improves testability:** because `QuizSession` receives its dependencies, the tests can replace console components with scripted or capturing implementations. This makes the high-level workflow testable without manual keyboard input.
 - **Extension points should be intentional:** the abstractions introduce more classes than a minimal quiz would require, but each abstraction is used by at least one interchangeable implementation. The additional structure therefore demonstrates practical extensibility rather than abstraction for its own sake.
 - **The composition root contains expected concrete dependencies:** `main.py` imports the concrete implementations, but this does not violate Dependency Inversion. Its responsibility is specifically to select and connect those implementations. The high-level session remains independent of them.
 - **SRP can be refined further:** `ConsoleAnswerSource` reads input and prints an invalid-input message. A stricter design could delegate that message to `QuizView`, keeping the input component concerned only with reading and validation.
 - **Interface segregation is also partially demonstrated:** input, live progress output, and final result presentation use separate abstractions. Although Interface Segregation is not one of the three required principles, the narrow interfaces prevent collaborators from depending on methods they do not use.
 
-Overall, the project satisfies the requirement to implement three SOLID principles in a simple application. The three selected principles are visible both in the class structure and in the way alternative behaviors are injected and tested without modifying the central quiz workflow.
+Overall, the project satisfies the requirement to implement three SOLID principles in a simple application. The three selected principles are visible both in the class structure and in the way alternative behaviors are injected without modifying the central quiz workflow.

@@ -1,0 +1,76 @@
+classDiagram
+direction LR
+
+class QuestionBank {
+  <<abstract component>>
+  +get_questions() tuple~Question~
+}
+class InMemoryQuestionBank {
+  <<concrete component>>
+  +get_questions() tuple~Question~
+}
+class QuestionBankDecorator {
+  <<base decorator>>
+  -source QuestionBank
+  +get_questions() tuple~Question~
+}
+class ShuffledQuestionBank {
+  <<concrete decorator>>
+  +get_questions() tuple~Question~
+}
+class LimitedQuestionBank {
+  <<concrete decorator>>
+  +get_questions() tuple~Question~
+}
+QuestionBank <|.. InMemoryQuestionBank
+QuestionBank <|.. QuestionBankDecorator
+QuestionBankDecorator <|-- ShuffledQuestionBank
+QuestionBankDecorator <|-- LimitedQuestionBank
+QuestionBankDecorator o-- QuestionBank : wraps
+
+class QuizRunner {
+  <<abstract subject>>
+  +run() QuizResult
+}
+class QuizSession {
+  <<real subject>>
+  +run() QuizResult
+}
+class AuthorizedQuizProxy {
+  <<protection proxy>>
+  -subject QuizRunner
+  -policy AccessPolicy
+  -role str
+  +run() QuizResult
+}
+class AccessPolicy {
+  <<abstract policy>>
+  +allows(role) bool
+}
+class RoleAccessPolicy {
+  <<concrete policy>>
+  +allows(role) bool
+}
+QuizRunner <|.. QuizSession
+QuizRunner <|.. AuthorizedQuizProxy
+AuthorizedQuizProxy o-- QuizRunner : delegates
+AuthorizedQuizProxy o-- AccessPolicy : checks
+AccessPolicy <|.. RoleAccessPolicy
+
+class QuizApplicationFacade {
+  <<facade>>
+  +run_quiz(role) QuizResult
+}
+class QuizSessionBuilder {
+  <<Lab 1 builder>>
+  +build() QuizSession
+}
+class QuestionBankCreator {
+  <<Lab 1 factory method>>
+  +create_bank(questions) QuestionBank
+}
+QuizApplicationFacade --> QuestionBankCreator : creates base bank
+QuizApplicationFacade --> QuestionBankDecorator : composes
+QuizApplicationFacade --> QuizSessionBuilder : assembles
+QuizApplicationFacade --> AuthorizedQuizProxy : protects
+

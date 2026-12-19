@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          client [label="Client", shape=box]; facade [label="{QuizApplicationFacade|+ run_quiz(role)}", fillcolor="#DDF0FA"];
+          factory [label="QuestionBankCreator"]; transform [label="Bank transformations"];
+          builder [label="QuizSessionBuilder"]; proxy [label="AuthorizedQuizProxy"];
+          client -> facade; facade -> factory [label="creates"]; facade -> transform [label="decorates"];
+          facade -> builder [label="assembles"]; facade -> proxy [label="protects"];
+        }

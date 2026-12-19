@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; bgcolor="transparent"; node [shape=record, style="rounded,filled", fillcolor="#F8FAFC", color="#8FA9C2", fontname="Arial", fontsize=10]; edge [color="#176A96", fontname="Arial", fontsize=9];
+          client [label="Client", shape=box, fillcolor="#EDF5FA"];
+          facade [label="Facade", fillcolor="#DDF0FA"];
+          proxy [label="Proxy", fillcolor="#EAF7F0"];
+          session [label="QuizSession"];
+          limit [label="Limit Decorator", fillcolor="#FFF4E5"];
+          shuffle [label="Shuffle Decorator", fillcolor="#FFF4E5"];
+          bank [label="Base QuestionBank"];
+          client -> facade -> proxy -> session -> limit -> shuffle -> bank;
+        }

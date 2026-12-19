@@ -1,0 +1,533 @@
+MINISTRY OF EDUCATION AND RESEARCH OF THE REPUBLIC OF
+                           MOLDOVA
+
+
+
+             Technical University of Moldova
+      Faculty of Computers, Informatics and Microelectronics
+       Department of Software and Automation Engineering
+
+
+
+
+                       Tacu Loredana
+                            FAF-242
+
+
+
+
+                        REPORT
+                Laboratory Work No. 2
+              Structural Design Patterns
+                          Quiz Trainer
+
+
+
+
+                                                           Checked by:
+                                                          Istrati Daniel
+                                                  Universitary Assistant
+
+
+
+
+                      UTM Chisinau - 2026
+Laboratory Work No. 2                                                         Structural Design Patterns
+
+
+Contents
+
+1   Purpose of the Laboratory Work                                                                    2
+
+2   Domain Description                                                                                2
+
+3   Decorator Pattern                                                                                 3
+    3.1   Intent and fit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+    3.2   Implemented class diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         3
+    3.3   Core implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         3
+    3.4   Unit tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+
+4   Proxy Pattern                                                                                     4
+    4.1   Intent and fit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    4
+    4.2   Implemented class diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         4
+    4.3   Core implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         5
+    4.4   Unit tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      5
+
+5   Facade Pattern                                                                                    5
+    5.1   Intent and fit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+    5.2   Implemented class diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6
+    5.3   Core implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6
+    5.4   Unit tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      6
+
+6   Pattern Interaction and Reuse of Laboratory Work No. 1                                            7
+
+7   Automated Test Evidence                                                                           7
+
+8   Runnable Demonstration                                                                            8
+
+9   Defense and Change Request                                                                        9
+
+10 Conclusions                                                                                        9
+
+
+
+
+                                                   1
+Laboratory Work No. 2                                                         Structural Design Patterns
+
+
+1     Purpose of the Laboratory Work
+
+The purpose of this laboratory work is to extend the existing Quiz Trainer with structural design
+patterns that solve real composition and access problems. The implementation uses Decorator,
+Proxy, and Facade in one execution path, preserves the Laboratory Work No. 1 Builder and Factory
+Method, depends on abstractions, and remains open to new variants.
+The practical objectives are:
+
+    1. implement three structural patterns with their complete class roles;
+
+    2. make the patterns cooperate in one runtime path;
+
+    3. preserve abstraction-based client code and open/closed extension points;
+
+    4. reuse creational patterns from the previous laboratory;
+
+    5. verify every pattern with at least two automated tests.
+
+Language decision. The handout lists class-oriented languages other than Python, while the
+project requirement explicitly requests Python. The implementation therefore uses strict class-
+based Python OOP with abstract base classes and explicit interfaces.
+
+
+
+2     Domain Description
+
+Quiz Trainer is a console application that builds multiple-choice quizzes, selects and orders ques-
+tions, reads answers, scores them, and presents a final result. Laboratory Work No. 1 already sepa-
+rated these jobs behind QuestionBank, ScoringStrategy, AnswerSource, QuizView,
+and ResultPresenter abstractions.
+Laboratory Work No. 2 adds runtime bank transformations, authorization around a quiz session,
+and one high-level entry point for the whole subsystem. The real execution path is:
+
+          Client → QuizApplicationFacade → AuthorizedQuizProxy → QuizSession →
+          LimitedQuestionBank → ShuffledQuestionBank → InMemoryQuestionBank
+
+
+
+
+                                                 2
+Laboratory Work No. 2                                                                                                                                          Structural Design Patterns
+
+
+3      Decorator Pattern
+
+3.1       Intent and fit
+
+A quiz may need several independent question-bank transformations. Subclassing for every
+combination would create classes such as ShuffledLimitedQuestionBank. Decora-
+tor keeps the QuestionBank interface and allows transformations to be stacked at runtime.
+InMemoryQuestionBank is the concrete component, QuestionBankDecorator is the
+base decorator, and ShuffledQuestionBank and LimitedQuestionBank are concrete
+decorators.
+
+
+3.2       Implemented class diagram
+
+
+                                                                               InMemoryQuestionBank     + get_questions() : tuple
+                                                                                                                                                  implements
+
+      ShuffledQuestionBank   + get_questions() : tuple                                                                                                           QuestionBank   + get_questions() : tuple
+                                                         extends                                                                                  implements
+
+                                                                                                                                                    wraps
+                                                                   QuestionBankDecorator   - source : QuestionBank    + get_questions() : tuple
+                                                         extends
+
+      LimitedQuestionBank    + get_questions() : tuple
+
+
+
+
+3.3       Core implementation
+
+Source: quiz_trainer/question_banks.py
+class QuestionBankDecorator(QuestionBank, ABC):
+   """Base Decorator that forwards requests to a wrapped question bank."""
+
+    def __init__(self, source: QuestionBank) -> None:
+       self._source = source
+
+    def get_questions(self) -> tuple[Question, ...]:
+       return self._source.get_questions()
+
+class LimitedQuestionBank(QuestionBankDecorator):
+   """Concrete Decorator that keeps at most ``limit`` source questions."""
+
+    def __init__(self, source: QuestionBank, limit: int) -> None:
+       if limit < 1:
+          raise ValueError("limit must be at least 1")
+       super().__init__(source)
+       self._limit = limit
+
+    def get_questions(self) -> tuple[Question, ...]:
+       return super().get_questions()[: self._limit]
+
+
+
+The base decorator implements the same interface as its component and stores a QuestionBank,
+never a concrete bank. Each concrete decorator adds one responsibility and can wrap either the
+
+
+                                                                                                  3
+Laboratory Work No. 2                                                                                 Structural Design Patterns
+
+
+component or another decorator.
+
+
+3.4     Unit tests
+
+      • test_limit_after_shuffle_returns_seeded_subset_through_bank_
+        interface proves the literal seeded order (4, 2).
+
+      • test_shuffle_after_limit_keeps_both_decorators_stackable
+        proves the reverse composition remains substitutable for QuestionBank.
+
+      • Boundary tests prove an oversized limit is safe and a non-positive limit is rejected.
+
+
+
+4      Proxy Pattern
+
+4.1     Intent and fit
+
+Not every application role should be able to start a protected quiz. A Proxy enforces access with-
+out adding authorization branches to QuizSession. QuizRunner is the subject interface,
+QuizSession is the real subject, and AuthorizedQuizProxy is a protection proxy. Au-
+thorization is delegated to AccessPolicy, allowing new policy classes without changing the
+proxy.
+
+
+4.2     Implemented class diagram
+
+
+
+
+                        QuizSession     + run() : QuizResult
+                                                                                implements
+                                                                                             QuizRunner     + run() : QuizResult
+                                                                                implements
+
+                                                                                delegates
+                               - subject : QuizRunner
+         AuthorizedQuizProxy   - policy : AccessPolicy   + run() : QuizResult
+                               - role : str
+
+                                                                                  checks
+
+
+
+                                                                                             AccessPolicy   + allows(role) : bool
+                                                                                implements
+                     RoleAccessPolicy     + allows(role) : bool
+
+
+
+
+                                                                      4
+Laboratory Work No. 2                                                    Structural Design Patterns
+
+
+4.3     Core implementation
+
+Source: quiz_trainer/access.py
+class AuthorizedQuizProxy(QuizRunner):
+   """Protection Proxy that checks access before delegating unchanged."""
+
+    def __init__(
+       self,
+       subject: QuizRunner,
+       policy: AccessPolicy,
+       role: str,
+    ) -> None:
+       self._subject = subject
+       self._policy = policy
+       self._role = role
+
+    def run(self) -> QuizResult:
+       if not self._policy.allows(self._role):
+          raise PermissionError(f"role {self._role!r} cannot run this quiz")
+       return self._subject.run()
+
+
+
+The proxy preserves the real subject interface. It performs one access check and returns the sub-
+ject’s QuizResult unchanged when authorized.
+
+
+4.4     Unit tests
+
+      • test_authorized_call_returns_the_real_subject_result_
+        unchanged proves the exact subject result is returned and the subject runs once.
+
+      • test_unauthorized_call_is_blocked_before_the_subject_runs
+        proves a guest receives PermissionError and the subject run count remains zero.
+
+      • test_role_policy_copies_the_input_roles proves policy state is indepen-
+        dent from a mutable caller collection.
+
+
+
+5      Facade Pattern
+
+5.1     Intent and fit
+
+Running a quiz requires a creator, bank transformations, scoring, input, output, Builder, ac-
+cess policy, real session, and Proxy. QuizApplicationFacade exposes one operation,
+run_quiz(role), while domain behavior remains in subsystem classes. The Facade coor-
+dinates; it does not score answers or render output.
+
+
+
+
+                                                5
+Laboratory Work No. 2                                                                                                     Structural Design Patterns
+
+
+5.2     Implemented class diagram
+
+
+
+                                                                                                                   QuestionBankCreator      + create_bank()
+
+
+                                                                                            creates base bank
+
+
+                                                                                                                 QuestionBankTransformation      + apply(bank)
+                                                                                           composes decorators
+
+                 one entry point
+        Client                     QuizApplicationFacade   + run_quiz(role) : QuizResult
+                                                                                            assembles session
+
+                                                                                                                 QuizSessionBuilder     + build() : QuizSession
+                                                                                            protects execution
+
+
+
+
+                                                                                                                  AuthorizedQuizProxy     + run() : QuizResult
+
+
+
+
+5.3     Core implementation
+
+Source: quiz_trainer/facade.py
+   def run_quiz(self, role: str) -> QuizResult:
+      """Assemble the subsystem and run it through a protection Proxy."""
+      bank = self._creator.create_bank(self._questions)
+      for transformation in self._transformations:
+         bank = transformation.apply(bank)
+
+        session = (
+           QuizSessionBuilder()
+           .with_bank(bank)
+           .with_scoring(self._scoring)
+           .with_answer_source(self._answer_source)
+           .with_view(self._view)
+           .with_presenter(self._presenter)
+           .build()
+        )
+        protected_session = AuthorizedQuizProxy(
+           subject=session,
+           policy=self._access_policy,
+           role=role,
+        )
+        return protected_session.run()
+
+
+
+QuestionBankTransformation is an extension interface. A new decorator configuration
+can be added as a new transformation class without editing the Facade.
+
+
+5.4     Unit tests
+
+      • test_run_quiz_coordinates_decorators_and_returns_presented_
+        result proves final order (4, 2), score 2.0, and unchanged result propagation.
+
+
+
+                                                                                6
+Laboratory Work No. 2                                                        Structural Design Patterns
+
+
+    • test_run_quiz_denies_access_before_any_result_is_presented
+      proves a denied request produces no presentation side effect.
+
+    • Integration and CLI tests prove all three patterns cooperate in one real execution path.
+
+
+
+6    Pattern Interaction and Reuse of Laboratory Work No. 1
+
+The client invokes only QuizApplicationFacade.run_quiz(). The Facade calls the
+existing Factory Method to create a base bank, applies two Decorator objects, uses the existing
+Builder to assemble QuizSession, then wraps that session in the Proxy. An authorized call
+reaches the real session. Its request reaches the outer limiting decorator, the shuffle decorator, and
+finally the base bank.
+This is one continuous execution path, not three isolated demonstrations. Client code at every
+boundary depends on an abstraction: QuestionBank, QuizRunner, AccessPolicy, or
+QuestionBankTransformation.
+
+      Pattern                Project role                 Open/closed extension
+      Decorator              Composes shuffle and limit   Add a decorator and transformation
+                             behavior                     class
+      Proxy                  Protects quiz execution      Add an AccessPolicy implementa-
+                                                          tion
+      Facade                 Simplifies subsystem use     Inject new abstractions without chang-
+                                                          ing the quiz engine
+      Builder (Lab 1)        Assembles a valid session    Add fluent configuration when a new
+                                                          required collaborator appears
+      Factory      Method    Creates the base bank        Add a creator subclass
+      (Lab 1)
+
+                    Table 1: How the five patterns cooperate in Quiz Trainer.
+
+
+
+7    Automated Test Evidence
+
+The complete suite contains 18 tests: 7 inherited creational-pattern tests and 11 structural-pattern
+tests. All tests run with one command: python3 -m unittest discover -v.
+test_builder_rejects_an_incomplete_session (tests_creational.test_builder.
+    QuizSessionBuilderTests.test_builder_rejects_an_incomplete_session) ... ok
+test_fluent_builder_creates_a_runnable_quiz_session (tests_creational.test_builder.
+    QuizSessionBuilderTests.test_fluent_builder_creates_a_runnable_quiz_session) ... ok
+test_creational_question_set_covers_the_required_patterns (tests_creational.test_creational_quiz
+    .CreationalQuizTests.test_creational_question_set_covers_the_required_patterns) ... ok
+test_demo_cli_runs_the_creational_patterns_quiz (tests_creational.test_creational_quiz.
+    CreationalQuizTests.test_demo_cli_runs_the_creational_patterns_quiz) ... ok
+test_fixed_creator_builds_a_bank_that_preserves_question_order (tests_creational.
+    test_factory_method.QuestionBankFactoryMethodTests.
+    test_fixed_creator_builds_a_bank_that_preserves_question_order) ... ok
+
+
+                                                     7
+Laboratory Work No. 2                                                     Structural Design Patterns
+
+
+test_shuffled_creator_builds_a_seeded_limited_bank (tests_creational.test_factory_method.
+    QuestionBankFactoryMethodTests.test_shuffled_creator_builds_a_seeded_limited_bank) ... ok
+test_clone_customizes_a_question_without_changing_the_prototype (tests_creational.test_prototype
+    .QuestionPrototypeTests.test_clone_customizes_a_question_without_changing_the_prototype) ...
+     ok
+test_limit_after_shuffle_returns_seeded_subset_through_bank_interface (tests_structural.
+    test_decorator.QuestionBankDecoratorTests.
+    test_limit_after_shuffle_returns_seeded_subset_through_bank_interface) ... ok
+test_limit_larger_than_source_returns_every_question_once (tests_structural.test_decorator.
+    QuestionBankDecoratorTests.test_limit_larger_than_source_returns_every_question_once) ... ok
+test_limit_rejects_non_positive_values (tests_structural.test_decorator.
+    QuestionBankDecoratorTests.test_limit_rejects_non_positive_values) ... ok
+test_shuffle_after_limit_keeps_both_decorators_stackable (tests_structural.test_decorator.
+    QuestionBankDecoratorTests.test_shuffle_after_limit_keeps_both_decorators_stackable) ... ok
+test_run_quiz_coordinates_decorators_and_returns_presented_result (tests_structural.test_facade.
+    QuizApplicationFacadeTests.test_run_quiz_coordinates_decorators_and_returns_presented_result
+    ) ... ok
+test_run_quiz_denies_access_before_any_result_is_presented (tests_structural.test_facade.
+    QuizApplicationFacadeTests.test_run_quiz_denies_access_before_any_result_is_presented) ...
+    ok
+test_facade_proxy_and_decorators_share_one_execution_path (tests_structural.test_integration.
+    StructuralPatternsIntegrationTests.test_facade_proxy_and_decorators_share_one_execution_path
+    ) ... ok
+test_structural_demo_command_runs_the_integrated_path (tests_structural.test_integration.
+    StructuralPatternsIntegrationTests.test_structural_demo_command_runs_the_integrated_path)
+    ... ok
+test_authorized_call_returns_the_real_subject_result_unchanged (tests_structural.test_proxy.
+    AuthorizedQuizProxyTests.test_authorized_call_returns_the_real_subject_result_unchanged) ...
+     ok
+test_role_policy_copies_the_input_roles (tests_structural.test_proxy.AuthorizedQuizProxyTests.
+    test_role_policy_copies_the_input_roles) ... ok
+test_unauthorized_call_is_blocked_before_the_subject_runs (tests_structural.test_proxy.
+    AuthorizedQuizProxyTests.test_unauthorized_call_is_blocked_before_the_subject_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.052s
+
+OK
+
+
+
+The tests are behavioral. They assert final question order, returned results, blocked side effects,
+console output, score, and boundary validation rather than searching source text for class names.
+
+
+
+8      Runnable Demonstration
+
+The deterministic demo runs with python3 main.py structural-demo. The final con-
+sole evidence is:
+    -> correct (+2.0)
+
+==========================================================
+RESULT
+----------------------------------------------------------
+# Difficulty Outcome Points
+----------------------------------------------------------
+1 hard correct +3.0/3.0
+
+
+
+
+                                                8
+Laboratory Work No. 2                                                    Structural Design Patterns
+
+
+2 easy correct +1.0/1.0
+3 hard correct +3.0/3.0
+4 medium correct +2.0/2.0
+----------------------------------------------------------
+Correct answers: 4/4 Points: 9.0/9.0 Score: 100.0%
+Verdict: PASS
+==========================================================
+
+
+
+The output demonstrates the complete integrated path and produces four correct answers, 9.0 of
+9.0 weighted points, a score of 100 percent, and PASS.
+
+
+
+9    Defense and Change Request
+
+The main defense point is that every pattern solves a project-specific problem. Decorator avoids a
+subclass for each bank transformation combination; Proxy keeps access control out of the session;
+Facade prevents clients from repeating object-graph construction.
+For a live request such as “only instructors may run hard quizzes,” a new policy can implement
+AccessPolicy.allows() using an injected quiz classification. The Proxy, Facade, and
+QuizSession remain unchanged. For a new bank effect such as filtering by difficulty, add a new
+QuestionBankDecorator and a matching QuestionBankTransformation. Existing
+classes remain closed for modification.
+
+
+
+10     Conclusions
+
+The hardest part was separating genuine structural responsibilities from classes that would only
+carry pattern names. Decorator fits behavior that must compose, Proxy fits access that must occur
+before execution, and Facade fits construction steps that clients should not repeat.
+If the application became persistent or multi-user, the next design change would create a fresh
+answer source and view per run, because the scripted source intentionally stores a cursor. The
+current console program creates one Facade per run, so its lifecycle is correct and explicit.
+The final design preserves the SOLID boundaries from Laboratory Work No. 1, reuses Builder
+and Factory Method, and demonstrates an integrated runtime path with automated evidence rather
+than disconnected examples.
+
+
+
+
+                                                9
+

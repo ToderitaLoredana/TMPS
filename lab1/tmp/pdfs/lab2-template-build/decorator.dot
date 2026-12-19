@@ -1,0 +1,15 @@
+digraph Decorator {
+  graph [rankdir=TB, bgcolor="transparent", nodesep=0.32, ranksep=0.48];
+  node [shape=record, fontname="Arial", fontsize=11, color="#91A8C0", penwidth=1.2];
+  edge [fontname="Arial", fontsize=10, color="#27678E"];
+  bank [label="{QuestionBank|+ get_questions() : tuple}", style="rounded,filled", fillcolor="#EEF4F9"];
+  memory [label="{InMemoryQuestionBank|+ get_questions() : tuple}", style="rounded,filled", fillcolor="#F8FAFC"];
+  base [label="{QuestionBankDecorator|- source : QuestionBank|+ get_questions() : tuple}", style="rounded,filled", fillcolor="#EEF4F9"];
+  shuffle [label="{ShuffledQuestionBank|+ get_questions() : tuple}", style="rounded,filled", fillcolor="#F8FAFC"];
+  limit [label="{LimitedQuestionBank|+ get_questions() : tuple}", style="rounded,filled", fillcolor="#F8FAFC"];
+  memory -> bank [arrowhead=empty, label="implements"];
+  base -> bank [arrowhead=empty, label="implements"];
+  shuffle -> base [arrowhead=empty, label="extends"];
+  limit -> base [arrowhead=empty, label="extends"];
+  base -> bank [dir=both, arrowtail=odiamond, arrowhead=none, label="wraps", constraint=false];
+}
